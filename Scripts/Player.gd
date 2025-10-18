@@ -25,8 +25,23 @@ var frozen_objects = []
 var health = 5
 
 # Called when the node enters the scene tree for the first time.
+var health_label
+
 func _ready():
-	pass # Replace with function body.
+	# Create a health label at the top-left corner
+	health_label = Label.new()
+	health_label.text = "Health: " + str(health)
+	health_label.add_theme_font_size_override("font_size", 32)
+	health_label.modulate = Color(1, 0, 0)
+	health_label.position = Vector2(20, 20)
+	health_label.z_index = 100
+
+	# Add to UI layer if it exists, otherwise to current scene
+	var ui = get_tree().current_scene.get_node_or_null("Scenes")
+	if ui:
+		ui.add_child(health_label)
+	else:
+		get_tree().current_scene.add_child(health_label)
 
 func _process(delta):
 	self.position = get_global_mouse_position()
@@ -283,6 +298,10 @@ func take_damage():
 	print("PLAYER TOOK DAMAGE")
 	health -= 1
 	print("Health remaining: ", health)
+
+	# Update health display
+	if health_label:
+		health_label.text = "Health: " + str(health)
 
 	if health <= 0:
 		game_over()
