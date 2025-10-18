@@ -1,24 +1,23 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene load_steps=4 format=3 uid="uid://p0fuwsxe17dk"]
 
-[ext_resource path="res://icon.png" type="Texture2D" id=1]
-[ext_resource path="res://Scripts/Bomb.gd" type="Script" id=2]
+[ext_resource type="Texture2D" uid="uid://cfat4ug03mp8u" path="res://icon.png" id="1"]
+[ext_resource type="Script" uid="uid://vxgcw58w2kx6" path="res://Scripts/Bomb.gd" id="2"]
 
-[sub_resource type="CircleShape2D" id=1]
-radius = 10.0
+[sub_resource type="CircleShape2D" id="1"]
 
 [node name="Bomb" type="Area2D"]
-script = ExtResource( 2 )
+script = ExtResource("2")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-modulate = Color( 1, 0.5, 0, 1 )
-scale = Vector2( 0.3, 0.3 )
-texture = ExtResource( 1 )
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource( 1 )
+shape = SubResource("1")
 
 [node name="Timer" type="Timer" parent="."]
-[connection signal="timeout" from="Timer" to="." method="_on_Timer_timeout"]
 
 [node name="DestroyTimer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_Timer_timeout"]
 [connection signal="timeout" from="DestroyTimer" to="." method="_on_DestroyTimer_timeout"]

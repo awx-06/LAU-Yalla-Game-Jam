@@ -8,6 +8,7 @@ const DEFAULT_SPEED = 0.01
 @export var shoot_interval: float = 2.0  # Exportable variable for shoot interval in seconds
 @onready var game: Node2D = $".."
 @onready var player: CharacterBody2D = $"../Player"
+@onready var sprite: Sprite2D = $Sprite2D
 
 var enemy_scene = load("res://Scenes/Enemy.tscn")
 var bullet_scene = load("res://Scenes/Bullet.tscn")
@@ -18,15 +19,22 @@ var enemy_placed = 0
 var enemy_position
 
 func _ready():
+	set_random_sprite()
+	randomize()
+	shoot_interval = randf_range(1.0, 3.0) #randomize shooting interval between 1.0 and 3.0 seconds
 	$Timer.set_wait_time(shoot_interval)
 	$Timer.start()
-	randomize()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	pass
 
+func set_random_sprite():
+	if randi() % 2 == 0:
+		sprite.texture = preload("res://Art/human cop.png")
+	else:
+		sprite.texture = preload("res://Art/police octopus.png")
 	
 func get_random_spawn_position():
 	var screen_size = get_viewport_rect().size
@@ -70,5 +78,9 @@ func take_damage():
 	print(randf())
 	if randf() - 0.25 <= (game.expected_powerup / max(game.enemy_count, 1)):
 		game.spawn_powerup(self.position)
+	
+	if game.has_method("enemy_died"):
+		game.enemy_died()
+	
 	# Destroy the enemy when hit
 	queue_free()
