@@ -1,0 +1,283 @@
+extends Node2D
+
+var motion = Vector2()
+var bullet_scene = load("res://Scenes/Bullet.tscn")
+var bomb_scene = load("res://Scenes/Bomb.tscn")
+var shoot_cooldown = 0.0
+var shoot_delay = 0.1  # 100ms cooldown between shots
+var bomb_cooldown = 0.0
+var bomb_delay = 5.0  # 5 second cooldown between bombs
+
+# Powerup system
+var active_powerups = {}
+var powerup_timers = {}
+var double_shot_count = 0
+var max_double_shot = 8
+
+# Laser system
+var laser_cooldown = 0.0
+var laser_delay = 2.0  # 2 second cooldown between laser shots
+
+# Time freeze system
+var time_freeze_active = false
+var frozen_objects = []
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+
+func _process(delta):
+	self.position = get_global_mouse_position()
+	
+	# Update shoot cooldown
+	if shoot_cooldown > 0:
+		shoot_cooldown -= delta
+	
+	# Update bomb cooldown
+	if bomb_cooldown > 0:
+		bomb_cooldown -= delta
+	
+	# Update laser cooldown
+	if laser_cooldown > 0:
+		laser_cooldown -= delta
+	
+	# Auto-shoot lasers if powerup is active
+	if active_powerups.has("laser") and laser_cooldown <= 0:
+		shoot_lasers()
+	
+	# Handle left click shooting
+	if (Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("left_click")) and shoot_cooldown <= 0:
+		shoot()
+	
+	# Handle right click bomb (check if bomb cooldown is disabled by powerup)
+	var can_shoot_bomb = bomb_cooldown <= 0 or active_powerups.has("bomb_no_cooldown")
+	if Input.is_action_just_pressed("right_click") and can_shoot_bomb:
+		shoot_bomb()
+
+func shoot():
+	# Determine how many bullets to shoot (doubles each time)
+	var bullets_to_shoot = 1
+	if active_powerups.has("double_shot"):
+		bullets_to_shoot = min(pow(2, double_shot_count), max_double_shot)
+	
+	# Shoot the determined number of bullets simultaneously
+	for i in range(bullets_to_shoot):
+		var bullet = bullet_scene.instantiate()
+		
+		# Spread bullets slightly so they're visible
+		var offset = Vector2(0, 0)
+		if bullets_to_shoot > 1:
+			var spread = 20.0  # Distance between bullets
+			var start_offset = -(bullets_to_shoot - 1) * spread / 2.0
+			offset.x = start_offset + i * spread
+		
+		bullet.position = self.position + offset
+		
+		# Shoot vertically upward
+		bullet.dir = Vector2(0, -1)  # Upward direction
+		
+		# Set bullet rotation to face upward
+		bullet.rotation = -PI/2  # -90 degrees (upward)
+		
+		# Mark as player bullet
+		bullet.is_player_bullet = true
+		
+		# Add bullet to the scene
+		get_parent().add_child(bullet)
+	
+	# Reset cooldown
+	shoot_cooldown = shoot_delay
+
+func shoot_bomb():
+	var bomb = bomb_scene.instantiate()
+	bomb.position = self.position
+	
+	# Add bomb to the scene
+	get_parent().add_child(bomb)
+	
+	# Reset bomb cooldown
+	bomb_cooldown = bomb_delay
+	print("Bomb launched!")
+
+func shoot_lasers():
+	print("LASERS FIRED!")
+	
+	# Get all enemies
+	var enemies = get_tree().get_nodes_in_group("ENEMIES")
+	
+	# Shoot two lasers - one left, one right
+	var laser_positions = [
+		Vector2(self.position.x - 30, self.position.y),  # Left laser
+		Vector2(self.position.x + 30, self.position.y)   # Right laser
+	]
+	
+	for laser_pos in laser_positions:
+		# Find enemies in the laser's path (vertical line)
+		for enemy in enemies:
+			var distance = abs(enemy.global_position.x - laser_pos.x)
+			if distance <= 10:  # Within laser width
+				print("Enemy hit by laser!")
+				enemy.take_damage()
+		
+		# Create visual laser effect
+		create_laser_visual(laser_pos)
+	
+	# Reset laser cooldown
+	laser_cooldown = laser_delay
+
+func create_laser_visual(pos: Vector2):
+	# Create a visual laser line
+	var laser = ColorRect.new()
+	laser.size = Vector2(20, get_viewport().get_visible_rect().size.y)
+	laser.position = Vector2(pos.x - 10, 0)  # Center the laser
+	laser.color = Color(1, 0, 1, 0.8)  # Magenta laser
+	laser.z_index = 10  # Make sure it's visible
+	
+	# Add to scene
+	get_parent().add_child(laser)
+	
+	# Remove after short time
+	var timer = Timer.new()
+	timer.wait_time = 0.2
+	timer.one_shot = true
+	timer.timeout.connect(func(): laser.queue_free())
+	add_child(timer)
+	timer.start()
+
+func activate_time_freeze():
+	print("TIME FREEZE ACTIVATED!")
+	time_freeze_active = true
+	
+	# Get the main scene node
+	var main_scene = get_tree().current_scene
+	
+	# Freeze all enemies
+	var enemies = get_tree().get_nodes_in_group("ENEMIES")
+	print("Found ", enemies.size(), " enemies to freeze")
+	for enemy in enemies:
+		print("Freezing enemy: ", enemy.name)
+		enemy.set_process(false)
+		enemy.set_physics_process(false)
+		frozen_objects.append(enemy)
+	
+	# Freeze all bullets by finding them in the scene
+	var all_nodes = main_scene.get_children()
+	var bullets_frozen = 0
+	for node in all_nodes:
+		# Check if it's a bullet (has the Bullet script)
+		if node.get_script() and node.get_script().get_path().ends_with("Bullet.gd"):
+			if not node.is_player_bullet:
+				print("Freezing bullet: ", node.name)
+				node.set_process(false)
+				node.set_physics_process(false)
+				frozen_objects.append(node)
+				bullets_frozen += 1
+	
+	print("Froze ", bullets_frozen, " enemy bullets")
+	print("Total frozen objects: ", frozen_objects.size())
+	
+	# Create visual effect
+	create_time_freeze_visual()
+
+func deactivate_time_freeze():
+	print("TIME FREEZE DEACTIVATED!")
+	time_freeze_active = false
+	
+	# Unfreeze all objects
+	print("Unfreezing ", frozen_objects.size(), " objects")
+	for obj in frozen_objects:
+		print("Unfreezing: ", obj.name)
+		obj.set_process(true)
+		obj.set_physics_process(true)
+	frozen_objects.clear()
+
+func freeze_object(obj):
+	print("Freezing object: ", obj.name, " Type: ", obj.get_class())
+	if obj.has_method("set_process"):
+		obj.set_process(false)
+		print("  - Disabled _process")
+	if obj.has_method("set_physics_process"):
+		obj.set_physics_process(false)
+		print("  - Disabled _physics_process")
+	
+	# Store the object for later unfreezing
+	frozen_objects.append(obj)
+
+func unfreeze_object(obj):
+	print("Unfreezing object: ", obj.name)
+	if obj.has_method("set_process"):
+		obj.set_process(true)
+		print("  - Enabled _process")
+	if obj.has_method("set_physics_process"):
+		obj.set_physics_process(true)
+		print("  - Enabled _physics_process")
+
+func create_time_freeze_visual():
+	# Create a screen overlay effect
+	var overlay = ColorRect.new()
+	overlay.size = get_viewport().get_visible_rect().size
+	overlay.position = Vector2.ZERO
+	overlay.color = Color(0, 0.5, 1, 0.3)  # Blue tint
+	overlay.z_index = 100  # Make sure it's on top
+	
+	# Add to scene
+	get_parent().add_child(overlay)
+	
+	# Remove after powerup duration
+	var timer = Timer.new()
+	timer.wait_time = 5.0  # Match powerup duration
+	timer.one_shot = true
+	timer.timeout.connect(func(): overlay.queue_free())
+	add_child(timer)
+	timer.start()
+
+func give_powerup(powerup_type: String, duration: float):
+	print("Powerup received: ", powerup_type, " for ", duration, " seconds")
+	
+	# Handle different powerup types
+	if powerup_type == "double_shot":
+		# Increase double shot count (up to max)
+		double_shot_count = min(double_shot_count + 1, max_double_shot)
+		var bullets_per_shot = min(pow(2, double_shot_count), max_double_shot)
+		print("Double shot count: ", double_shot_count, " (", bullets_per_shot, " bullets per shot)")
+		# Activate the powerup
+		active_powerups[powerup_type] = true
+	elif powerup_type == "time_freeze":
+		print("TIME FREEZE POWERUP COLLECTED!")
+		# Activate time freeze immediately
+		activate_time_freeze()
+		active_powerups[powerup_type] = true
+	else:
+		# Activate other powerups normally
+		active_powerups[powerup_type] = true
+	
+	# Set up timer to remove powerup
+	var timer = Timer.new()
+	timer.wait_time = duration
+	timer.one_shot = true
+	timer.timeout.connect(func(): remove_powerup(powerup_type))
+	add_child(timer)
+	timer.start()
+	
+	# Store timer reference
+	powerup_timers[powerup_type] = timer
+
+func remove_powerup(powerup_type: String):
+	print("Powerup expired: ", powerup_type)
+	active_powerups.erase(powerup_type)
+	
+	# Handle double shot count reset
+	if powerup_type == "double_shot":
+		double_shot_count = 0
+		print("Double shot count reset to 0")
+	elif powerup_type == "time_freeze":
+		deactivate_time_freeze()
+	
+	if powerup_timers.has(powerup_type):
+		powerup_timers[powerup_type].queue_free()
+		powerup_timers.erase(powerup_type)
+
+func take_damage():
+	# Handle player taking damage
+	print("PLAYER TOOK DAMAGE")
+	# Add your damage handling here (health reduction, death, etc.)

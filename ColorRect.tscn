@@ -1,0 +1,8 @@
+[gd_scene format=2]
+
+[node name="ColorRect" type="ColorRect"]
+offset_right = 2952.0
+offset_bottom = 1683.0
+__meta__ = {
+"_edit_use_anchors_": false
+}

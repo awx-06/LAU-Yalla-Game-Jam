@@ -1,0 +1,58 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://Scenes/Player.tscn" type="PackedScene" id=1]
+[ext_resource path="res://ColorRect.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Level1.gd" type="Script" id=3]
+[ext_resource path="res://Scenes/Enemy.tscn" type="PackedScene" id=4]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 10, 848 )
+
+[node name="Level1" type="Node2D"]
+script = ExtResource( 3 )
+
+[node name="ColorRect" parent="." instance=ExtResource( 2 )]
+
+[node name="Player" parent="." instance=ExtResource( 1 )]
+position = Vector2( 521.6, 232 )
+
+[node name="Enemy2" parent="." instance=ExtResource( 4 )]
+position = Vector2( 120, 80 )
+
+[node name="screen limit left" type="Area2D" parent="."]
+position = Vector2( -24, 824 )
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="screen limit left"]
+shape = SubResource( 1 )
+
+[node name="screen limit right" type="Area2D" parent="."]
+position = Vector2( 1048, 744 )
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="screen limit right"]
+shape = SubResource( 1 )
+
+[node name="screen limit up" type="Area2D" parent="."]
+position = Vector2( 528, -8 )
+rotation = -1.57079
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="screen limit up"]
+shape = SubResource( 1 )
+
+[node name="screen limit down" type="Area2D" parent="."]
+position = Vector2( 496, 632 )
+rotation = -1.57079
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="screen limit down"]
+shape = SubResource( 1 )
