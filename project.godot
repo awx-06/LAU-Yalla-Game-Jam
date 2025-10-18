@@ -10,19 +10,15 @@ config_version=5
 
 [application]
 
-config/name="Bullet Hell With Powerups"
+config/name="Bullet Hell"
 run/main_scene="res://Scenes/Game.tscn"
 config/features=PackedStringArray("4.5")
 config/icon="res://icon.png"
 
 [display]
 
-window/size/viewport_width=500
-window/size/viewport_height=900
-
-[dotnet]
-
-project/assembly_name="Bullet Hell With Powerups"
+window/size/viewport_width=720
+window/size/viewport_height=960
 
 [input]
 
