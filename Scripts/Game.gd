@@ -1,8 +1,8 @@
 extends Node2D
 
 const ENEMY_BASE_COUNT = 20
-const BASE_Y_OFFSET = 200
-const BASE_X_OFFSET = 20
+const BASE_Y_OFFSET = 300
+const BASE_X_OFFSET = 70
 const DEFAULT_SPEED = 3
 
 var enemy_scene = load("res://Scenes/Enemy.tscn")
@@ -16,23 +16,38 @@ var expected_powerup = 10
 var enemy_count = ENEMY_BASE_COUNT
 var enemy_list = []
 
+# Wave system variables
+var current_wave = 1
+var wave_label
+var enemies_alive = 0
+var wave_cooldown = 0.0
+var wave_cooldown_duration = 1.0  # 1 second cooldown between waves
+
 var x_offset = BASE_X_OFFSET
 var y_offset = BASE_Y_OFFSET
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
-	for i in range(enemy_count):
-		print("enemy spawned")
-		var enemy = enemy_scene.instantiate()
-		enemy.position = enemy.get_random_spawn_position()
-		add_child(enemy)
-		seek_enemy_position(enemy)
-		enemy_list.append(enemy)
+	
+	# Create wave display label
+	create_wave_label()
+	
+	# Spawn first wave
+	spawn_wave()
 
 func _process(delta):
 	# Spawn powerups periodically
 	powerup_spawn_timer += delta
+	
+	# Update wave cooldown
+	if wave_cooldown > 0:
+		wave_cooldown -= delta
+	
+	# Check if all enemies are defeated - simplified condition
+	if enemies_alive <= 0 and wave_cooldown <= 0:
+		print("All enemies defeated! Spawning next wave...")
+		spawn_next_wave()
 
 func animate_to_position(enemy, new_position, speed):
 	var tween = get_tree().create_tween()
@@ -44,7 +59,7 @@ func seek_enemy_position(enemy):
 		x_offset = 20
 		y_offset -= 40
 	var new_position = Vector2(x_offset, y_offset)
-	x_offset += 40
+	x_offset += 80
 	animate_to_position(enemy, new_position, DEFAULT_SPEED)
 
 func spawn_powerup(spawn_position):
@@ -75,3 +90,50 @@ func spawn_powerup(spawn_position):
 	#var viewport_size = get_viewport().get_visible_rect().size
 	powerup.position = spawn_position
 	add_child(powerup)
+
+# Wave system functions
+func create_wave_label():
+	wave_label = Label.new()
+	wave_label.text = "Wave: " + str(current_wave)
+	wave_label.add_theme_font_size_override("font_size", 32)
+	wave_label.modulate = Color(1, 1, 0)  # Yellow color
+	wave_label.position = Vector2(20, 60)  # Below health label
+	wave_label.z_index = 100
+	add_child(wave_label)
+
+func spawn_wave():
+	# Clear existing enemies
+	enemy_list.clear()
+	
+	# Reset formation position
+	x_offset = BASE_X_OFFSET
+	y_offset = BASE_Y_OFFSET
+	
+	# Random enemy count for this wave (increases with wave number)
+	var min_enemies = 8 + (current_wave * 1)
+	var max_enemies = 12 + (current_wave * 2)
+	enemy_count = randi_range(min_enemies, max_enemies)
+	enemies_alive = enemy_count
+	
+	print("Spawning Wave ", current_wave, " with ", enemy_count, " enemies")
+	
+	# Spawn enemies
+	for i in range(enemy_count):
+		var enemy = enemy_scene.instantiate()
+		enemy.position = enemy.get_random_spawn_position()
+		add_child(enemy)
+		seek_enemy_position(enemy)
+		enemy_list.append(enemy)
+	
+	# Update wave display
+	if wave_label:
+		wave_label.text = "Wave: " + str(current_wave)
+
+func spawn_next_wave():
+	current_wave += 1
+	wave_cooldown = wave_cooldown_duration  # Set cooldown to prevent multiple waves
+	spawn_wave()
+
+func enemy_died():
+	enemies_alive -= 1
+	print("Enemy died! Enemies remaining: ", enemies_alive)

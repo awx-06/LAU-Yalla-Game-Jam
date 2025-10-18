@@ -48,8 +48,17 @@ func _ready():
 
 func _process(delta):
 	var mouse_position = get_global_mouse_position()
-	self.position = Vector2(clamp(mouse_position.x, 0, screen_limit.x), 
-							clamp(mouse_position.y, screen_limit.y * 2/3, screen_limit.y))
+	
+	# Constrain mouse position to screen bounds
+	var constrained_mouse_x = clamp(mouse_position.x, 0, screen_limit.x)
+	var constrained_mouse_y = clamp(mouse_position.y, screen_limit.y * 2/3, screen_limit.y)
+	
+	# Set mouse position to constrained position if it was outside bounds
+	if mouse_position.x != constrained_mouse_x or mouse_position.y != constrained_mouse_y:
+		Input.warp_mouse(Vector2(constrained_mouse_x, constrained_mouse_y))
+	
+	# Set player position to the constrained mouse position
+	self.position = Vector2(constrained_mouse_x, constrained_mouse_y)
 	
 	# Update shoot cooldown
 	if shoot_cooldown > 0:
@@ -98,8 +107,6 @@ func shoot():
 		# Shoot vertically upward
 		bullet.dir = Vector2(0, -1)  # Upward direction
 		
-		# Set bullet rotation to face upward
-		bullet.rotation = -PI/2  # -90 degrees (upward)
 		
 		# Mark as player bullet
 		bullet.is_player_bullet = true

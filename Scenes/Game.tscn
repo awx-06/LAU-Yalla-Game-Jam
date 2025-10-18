@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://baoylrpwy0ubr"]
+[gd_scene load_steps=9 format=3 uid="uid://baoylrpwy0ubr"]
 
 [ext_resource type="Script" uid="uid://xoxc84oef28s" path="res://Scripts/Game.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://ceuk7o1qk5dq4" path="res://Scenes/Player.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://cg3fpib33eea2" path="res://Scenes/Enemy.tscn" id="3"]
+[ext_resource type="Texture2D" uid="uid://chb6p43cckxx1" path="res://Art/swirly seamless space backround.png" id="3_fgofq"]
 [ext_resource type="PackedScene" path="res://ColorRect.tscn" id="4"]
 [ext_resource type="Script" uid="uid://brf7wgqsbfiky" path="res://PauseMenu.gd" id="5_b2bpf"]
 [ext_resource type="Script" uid="uid://8lq0gk6m8ecm" path="res://Scripts/PauseHandler.gd" id="6_7lihs"]
@@ -18,6 +19,11 @@ offset_left = -565.0
 offset_top = -503.0
 offset_right = 2387.0
 offset_bottom = 1180.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(340.00003, 34)
+scale = Vector2(1.1611111, 1.0381944)
+texture = ExtResource("3_fgofq")
 
 [node name="Player" parent="." instance=ExtResource("2")]
 position = Vector2(162.99998, 869)

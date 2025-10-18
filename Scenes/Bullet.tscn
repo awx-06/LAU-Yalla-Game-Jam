@@ -1,20 +1,23 @@
 [gd_scene load_steps=4 format=3 uid="uid://yhufipvtec6x"]
 
-[ext_resource type="Texture2D" uid="uid://cfat4ug03mp8u" path="res://icon.png" id="1"]
 [ext_resource type="Script" uid="uid://chxsiakqr1kad" path="res://Scripts/Bullet.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://bqkjnmj3ugreo" path="res://Art/projectile/bullet.png" id="2_14k46"]
 
 [sub_resource type="CircleShape2D" id="1"]
 radius = 5.0
 
 [node name="Bullet" type="Area2D"]
+z_index = 5
+scale = Vector2(1.5, 1.5)
 script = ExtResource("2")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-modulate = Color(0.164706, 0, 0, 1)
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("1")
+position = Vector2(0, -0.99999994)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_14k46")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(1.5, 1.5)
 shape = SubResource("1")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]

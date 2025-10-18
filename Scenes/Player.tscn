@@ -1,26 +1,25 @@
 [gd_scene load_steps=5 format=3 uid="uid://ceuk7o1qk5dq4"]
 
 [ext_resource type="Script" uid="uid://dskcjwt8aioee" path="res://Scripts/Player.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://cfat4ug03mp8u" path="res://icon.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://8o4fhxpund6u" path="res://Art/baldi sprite.png" id="2_kyqiw"]
 
-[sub_resource type="RectangleShape2D" id="1"]
-size = Vector2(61.567, 62.3068)
+[sub_resource type="CircleShape2D" id="CircleShape2D_kyqiw"]
+radius = 25.0
 
 [sub_resource type="RectangleShape2D" id="2"]
 size = Vector2(80, 0)
 
 [node name="Player" type="CharacterBody2D" groups=["PLAYER"]]
-scale = Vector2(0.2, 0.2)
 script = ExtResource("1")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-modulate = Color(0.0156863, 0.0156863, 0.0156863, 1)
-texture = ExtResource("2")
+z_index = 1000
+texture = ExtResource("2_kyqiw")
 
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-shape = SubResource("1")
+shape = SubResource("CircleShape2D_kyqiw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("2")
