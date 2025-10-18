@@ -1,7 +1,5 @@
 extends Node2D
 
-@onready var pause_menu = $PauseLayer/PauseMenu
-
 var bomb_powerup_scene = load("res://Scenes/Powerup.tscn")
 var double_shot_powerup_scene = load("res://Scenes/DoubleShotPowerup.tscn")
 var laser_powerup_scene = load("res://Scenes/LaserPowerup.tscn")
@@ -12,10 +10,6 @@ var powerup_spawn_interval = 8.0  # Spawn powerup every 8 seconds
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
-	pause_menu.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
-	pause_menu.get_parent().process_mode = Node.PROCESS_MODE_ALWAYS
-	pause_menu.visible = false
-
 
 func _process(delta):
 	# Spawn powerups periodically
@@ -55,21 +49,3 @@ func spawn_powerup():
 		randf_range(50, viewport_size.y - 50)
 	)
 	add_child(powerup)
-
-func _unhandled_input(event):
-	if event.is_action_pressed("pause"):
-		toggle_pause()
-
-func toggle_pause():
-	var tree = get_tree()
-
-	if not tree.paused:
-		# --- Pausing the game ---
-		pause_menu.visible = true
-		tree.paused = true
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)  # show cursor
-	else:
-		# --- Resuming the game ---
-		tree.paused = false
-		pause_menu.visible = false
-		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)   # hide cursor
