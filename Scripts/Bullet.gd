@@ -30,6 +30,7 @@ func _on_area_entered(area):
 	if is_player_bullet and area.is_in_group("ENEMIES"):
 		# Damage the enemy
 		area.take_damage()
+		
 		# Destroy the bullet
 		queue_free()
 

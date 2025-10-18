@@ -3,6 +3,8 @@ extends Area2D
 @export var powerup_type: String = "bomb_no_cooldown"
 @export var duration: float = 5.0
 
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	# Connect the area_entered signal to handle collisions
@@ -12,6 +14,9 @@ func _ready():
 	# Enable monitoring for areas
 	monitoring = true
 	monitorable = true
+
+func _process(delta: float) -> void:
+	self.position.y += 200 * delta
 
 func _on_area_entered(area):
 	print("Powerup hit area: ", area.name, " Parent: ", area.get_parent().name, " Groups: ", area.get_parent().get_groups())
