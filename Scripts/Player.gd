@@ -7,6 +7,7 @@ var shoot_cooldown = 0.0
 var shoot_delay = 0.1  # 100ms cooldown between shots
 var bomb_cooldown = 0.0
 var bomb_delay = 5.0  # 5 second cooldown between bombs
+var screen_limit;
 
 # Powerup system
 var active_powerups = {}
@@ -26,10 +27,13 @@ var health = 5
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	screen_limit = get_viewport_rect().size
 	pass # Replace with function body.
 
 func _process(delta):
-	self.position = get_global_mouse_position()
+	var mouse_position = get_global_mouse_position()
+	self.position = Vector2(clamp(mouse_position.x, 0, screen_limit.x), 
+							clamp(mouse_position.y, screen_limit.y * 2/3, screen_limit.y))
 	
 	# Update shoot cooldown
 	if shoot_cooldown > 0:
