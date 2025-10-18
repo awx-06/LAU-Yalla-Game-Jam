@@ -162,6 +162,7 @@ func activate_time_freeze():
 		print("Freezing enemy: ", enemy.name)
 		enemy.set_process(false)
 		enemy.set_physics_process(false)
+		enemy.is_freezed = true
 		frozen_objects.append(enemy)
 	
 	# Freeze all bullets by finding them in the scene
@@ -190,9 +191,12 @@ func deactivate_time_freeze():
 	# Unfreeze all objects
 	print("Unfreezing ", frozen_objects.size(), " objects")
 	for obj in frozen_objects:
-		print("Unfreezing: ", obj.name)
-		obj.set_process(true)
-		obj.set_physics_process(true)
+		if obj:
+			print("Unfreezing: ", obj.name)
+			obj.set_process(true)
+			obj.set_physics_process(true)
+			if obj.get_script() and obj.get_script().get_path().ends_with("Enemy.gd"):
+				obj.is_freezed = false
 	frozen_objects.clear()
 
 func freeze_object(obj):
@@ -203,6 +207,8 @@ func freeze_object(obj):
 	if obj.has_method("set_physics_process"):
 		obj.set_physics_process(false)
 		print("  - Disabled _physics_process")
+	if obj:
+		obj.is_freezed = true
 	
 	# Store the object for later unfreezing
 	frozen_objects.append(obj)
@@ -215,6 +221,8 @@ func unfreeze_object(obj):
 	if obj.has_method("set_physics_process"):
 		obj.set_physics_process(true)
 		print("  - Enabled _physics_process")
+	if obj:
+		obj.is_freezed = false
 
 func create_time_freeze_visual():
 	# Create a screen overlay effect

@@ -3,6 +3,7 @@ extends Area2D
 @export var shoot_interval: float = 2.0  # Exportable variable for shoot interval in seconds
 
 var bullet_scene = load("res://Scenes/Bullet.tscn")
+var is_freezed = false;
 
 func _ready():
 	$Timer.set_wait_time(shoot_interval)
@@ -26,7 +27,8 @@ func spawn_bullets():
 
 
 func _on_Timer_timeout():
-	spawn_bullets()
+	if !is_freezed:
+		spawn_bullets()
 
 func take_damage():
 	# Handle enemy taking damage
