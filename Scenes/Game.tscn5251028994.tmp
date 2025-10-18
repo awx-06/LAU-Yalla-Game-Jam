@@ -1,0 +1,61 @@
+[gd_scene load_steps=6 format=3 uid="uid://baoylrpwy0ubr"]
+
+[ext_resource type="Script" uid="uid://xoxc84oef28s" path="res://Scripts/Game.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://ceuk7o1qk5dq4" path="res://Scenes/Player.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://cg3fpib33eea2" path="res://Scenes/Enemy.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://ColorRect.tscn" id="4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kldst"]
+size = Vector2(20, 898.75)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1")
+
+[node name="ColorRect" parent="." instance=ExtResource("4")]
+offset_left = -565.0
+offset_top = -503.0
+offset_right = 2387.0
+offset_bottom = 1180.0
+
+[node name="Player" parent="." instance=ExtResource("2")]
+position = Vector2(162.99998, 869)
+
+[node name="Enemy" parent="." instance=ExtResource("3")]
+position = Vector2(456, 48)
+
+[node name="Enemy2" parent="." instance=ExtResource("3")]
+position = Vector2(48, 48)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(-10, 488)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, -37.375)
+shape = SubResource("RectangleShape2D_kldst")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(511, 489)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(0, -37.25)
+shape = SubResource("RectangleShape2D_kldst")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="."]
+position = Vector2(239, -11)
+rotation = 1.5707964
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
+position = Vector2(0, -36)
+shape = SubResource("RectangleShape2D_kldst")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="."]
+position = Vector2(203, 911)
+rotation = 1.5707964
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4"]
+position = Vector2(0, -36)
+shape = SubResource("RectangleShape2D_kldst")

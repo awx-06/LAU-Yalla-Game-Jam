@@ -1,7 +1,10 @@
 extends Area2D
 
 const SPEED = 200
-const ENEMY_BASE_COUNT = 2
+const BASE_Y_OFFSET = 200
+const BASE_X_OFFSET = 20
+const DEFAULT_SPEED = 0.01
+
 @export var shoot_interval: float = 2.0  # Exportable variable for shoot interval in seconds
 @onready var game: Node2D = $".."
 @onready var player: CharacterBody2D = $"../Player"
@@ -9,28 +12,22 @@ const ENEMY_BASE_COUNT = 2
 var enemy_scene = load("res://Scenes/Enemy.tscn")
 var bullet_scene = load("res://Scenes/Bullet.tscn")
 var is_freezed = false;
-var enemy_count = ENEMY_BASE_COUNT
-var enemy_list = []
+var x_offset = BASE_X_OFFSET
+var y_offset = BASE_Y_OFFSET
+var enemy_placed = 0
+var enemy_position
 
 func _ready():
 	$Timer.set_wait_time(shoot_interval)
 	$Timer.start()
-	for i in range(enemy_count):
-		print("enemy spawned")
-		var enemy = enemy_scene.instantiate()
-		enemy.position = get_random_spawn_position()
-		#enemy.position = Vector2(300, 300)
-		enemy_list.append(enemy)
-		get_parent().add_child(enemy)
+	randomize()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	for enemy in enemy_list:
-		var direction = (player.position - enemy.position).normalized()
-		enemy.position += direction * SPEED * delta
-		print(enemy.position)
+	pass
 
+	
 func get_random_spawn_position():
 	var screen_size = get_viewport_rect().size
 	var side = randi() % 3  # 0 = top, 1 = right, 2 = left
@@ -38,14 +35,18 @@ func get_random_spawn_position():
 	
 	match side:
 		0:  # Top
-			pos.x = randf_range(0, screen_size.x)
+			print("top")
+			pos.x = randf_range(0, 800)
 			pos.y = -50  # above the screen
 		1:  # Right
-			pos.x = screen_size.x + 50  # right outside
-			pos.y = randf_range(0, screen_size.y)
+			print("right")
+			pos.x = 800  # right outside
+			pos.y = randf_range(200, 0)
 		2:  # Left
+			print("left")
 			pos.x = -50  # left outside
-			pos.y = randf_range(0, screen_size.y)
+			pos.y = randf_range(200, 0)
+	print(pos)
 	return pos
 
 func spawn_bullets():
@@ -66,7 +67,8 @@ func _on_Timer_timeout():
 func take_damage():
 	# Handle enemy taking damage
 	print("ENEMY TOOK DAMAGE")
-	if randf() <= (game.expected_powerup / max(enemy_count, 1)):
+	print(randf())
+	if randf() - 0.25 <= (game.expected_powerup / max(game.enemy_count, 1)):
 		game.spawn_powerup(self.position)
 	# Destroy the enemy when hit
 	queue_free()
