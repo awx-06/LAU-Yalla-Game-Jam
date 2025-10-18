@@ -6,7 +6,7 @@ var laser_powerup_scene = load("res://Scenes/LaserPowerup.tscn")
 var time_freeze_powerup_scene = load("res://Scenes/TimeFreezePowerup.tscn")
 var powerup_spawn_timer = 0.0
 var powerup_spawn_interval = 8.0  # Spawn powerup every 8 seconds
-var expected_powerup = 1
+var expected_powerup = 2
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
@@ -40,6 +40,6 @@ func spawn_powerup(spawn_position):
 	powerup.duration = 5.0  # 5 seconds duration
 	
 	# Spawn powerup at random position
-	var viewport_size = get_viewport().get_visible_rect().size
+	#var viewport_size = get_viewport().get_visible_rect().size
 	powerup.position = spawn_position
 	add_child(powerup)
