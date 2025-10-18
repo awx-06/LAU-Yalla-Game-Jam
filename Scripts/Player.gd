@@ -22,6 +22,8 @@ var laser_delay = 2.0  # 2 second cooldown between laser shots
 var time_freeze_active = false
 var frozen_objects = []
 
+var health = 5
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
@@ -278,6 +280,35 @@ func remove_powerup(powerup_type: String):
 		powerup_timers.erase(powerup_type)
 
 func take_damage():
-	# Handle player taking damage
 	print("PLAYER TOOK DAMAGE")
-	# Add your damage handling here (health reduction, death, etc.)
+	health -= 1
+	print("Health remaining: ", health)
+
+	if health <= 0:
+		game_over()
+
+func game_over():
+	print("GAME OVER!")
+
+	# Option 1: Pause the whole game
+	get_tree().paused = true
+
+	# Option 2 (optional): Show a Game Over message
+	var label = Label.new()
+	label.text = "GAME OVER"
+	label.add_theme_font_size_override("font_size", 64)
+	label.modulate = Color(1, 0, 0)
+	label.position = get_viewport().get_visible_rect().size / 2 - Vector2(150, 50)
+	label.z_index = 100
+	get_tree().current_scene.add_child(label)
+
+	# Option 3 (optional): Restart after a few seconds
+	var timer = Timer.new()
+	timer.wait_time = 3.0
+	timer.one_shot = true
+	timer.timeout.connect(func():
+		get_tree().reload_current_scene()
+		get_tree().paused = false
+	)
+	get_tree().current_scene.add_child(timer)
+	timer.start()
