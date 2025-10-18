@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Bullet Hell"
-run/main_scene="res://Scenes/Game.tscn"
+run/main_scene="uid://baoylrpwy0ubr"
 config/features=PackedStringArray("4.5")
 config/icon="res://icon.png"
 
