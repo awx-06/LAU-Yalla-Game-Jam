@@ -1,10 +1,10 @@
 extends Area2D
 
 @export var explosion_radius: float = 100.0
-@export var explosion_delay: float = 1.0  # Time before explosion
+@export var explosion_delay: float = 5.0  # Time before explosion
 @export var damage: float = 50.0
 @export var speed: float = 300.0  # Slower than bullets
-@export var max_distance: float = 200.0  # Shorter range than bullets
+@export var max_distance: float = 960.0  # Shorter range than bullets
 
 var has_exploded = false
 var dir = Vector2(0, -1)  # Shoot upward like bullets
@@ -42,8 +42,13 @@ func _process(delta):
 			explode()
 
 func _on_area_entered(area):
-	# Don't do anything on collision before explosion
-	pass
+	if has_exploded:
+		return
+	
+	# Check if collided with enemy
+	if area.is_in_group("ENEMIES"):
+		print("Bomb collided with enemy!")
+		explode()
 
 func _on_Timer_timeout():
 	explode()

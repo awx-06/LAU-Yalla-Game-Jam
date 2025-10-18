@@ -129,15 +129,15 @@ func shoot_lasers():
 	
 	# Shoot two lasers - one left, one right
 	var laser_positions = [
-		Vector2(self.position.x - 30, self.position.y),  # Left laser
-		Vector2(self.position.x + 30, self.position.y)   # Right laser
+		Vector2(self.position.x - 12.5, self.position.y),  # Left laser
+		Vector2(self.position.x + 12.5, self.position.y)   # Right laser
 	]
 	
 	for laser_pos in laser_positions:
 		# Find enemies in the laser's path (vertical line)
 		for enemy in enemies:
 			var distance = abs(enemy.global_position.x - laser_pos.x)
-			if distance <= 10:  # Within laser width
+			if distance <= 15:  # Within laser width
 				print("Enemy hit by laser!")
 				enemy.take_damage()
 		
@@ -150,8 +150,9 @@ func shoot_lasers():
 func create_laser_visual(pos: Vector2):
 	# Create a visual laser line
 	var laser = ColorRect.new()
-	laser.size = Vector2(20, get_viewport().get_visible_rect().size.y)
-	laser.position = Vector2(pos.x - 10, 0)  # Center the laser
+	laser.size = Vector2(10, get_viewport().get_visible_rect().size.y)
+	laser.position = Vector2(pos.x+5, self.position.y)  # Center the laser
+	laser.rotation = deg_to_rad(180)
 	laser.color = Color(1, 0, 1, 0.8)  # Magenta laser
 	laser.z_index = 10  # Make sure it's visible
 	
