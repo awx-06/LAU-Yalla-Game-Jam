@@ -105,6 +105,7 @@ func _process(delta):
 		print("SPACE pressed! Aberration ready: ", active_powerups.has("aberration_ready"))
 		if active_powerups.has("aberration_ready"):
 			trigger_aberration_effect()
+			
 		else:
 			print("No aberration powerup ready. Total collected: ", total_powerups_collected)
 
@@ -311,8 +312,11 @@ func give_powerup(powerup_type: String, duration: float):
 	print("Powerup received: ", powerup_type, " for ", duration, " seconds")
 	
 	# Increment total powerup counter
-	total_powerups_collected += 1
-	print("Total powerups collected: ", total_powerups_collected)
+	if total_powerups_collected != 10:
+		get_parent().get_node("Aberationbar"+str(total_powerups_collected)).z_index = 99
+		total_powerups_collected += 1
+		get_parent().get_node("Aberationbar"+str(total_powerups_collected)).z_index = 100
+		print("Total powerups collected: ", total_powerups_collected)
 	
 	# Check for aberration powerup (multiples of 10)
 	if total_powerups_collected % 10 == 0:
@@ -369,7 +373,9 @@ func take_damage():
 		return
 	
 	print("PLAYER TOOK DAMAGE")
+	get_parent().get_node("Hpbar" + str(health)).z_index = 99
 	health -= 1
+	get_parent().get_node("Hpbar" + str(health)).z_index = 100
 	print("Health remaining: ", health)
 
 	# Play appropriate sound effect

@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://baoylrpwy0ubr"]
+[gd_scene load_steps=29 format=3 uid="uid://baoylrpwy0ubr"]
 
 [ext_resource type="Script" uid="uid://xoxc84oef28s" path="res://Scripts/Game.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://ceuk7o1qk5dq4" path="res://Scenes/Player.tscn" id="2"]
@@ -9,6 +9,23 @@
 [ext_resource type="PackedScene" path="res://ColorRect.tscn" id="4"]
 [ext_resource type="Script" uid="uid://brf7wgqsbfiky" path="res://PauseMenu.gd" id="5_b2bpf"]
 [ext_resource type="Script" uid="uid://8lq0gk6m8ecm" path="res://Scripts/PauseHandler.gd" id="6_7lihs"]
+[ext_resource type="Texture2D" uid="uid://c24w4jtjl4q2e" path="res://Art/hpbar_5.png" id="10_dahhg"]
+[ext_resource type="Texture2D" uid="uid://csgqqfys4u6by" path="res://Art/aberationbar_0.png" id="11_3so38"]
+[ext_resource type="Texture2D" uid="uid://dct252t30xy38" path="res://Art/hpbar_0.png" id="12_i0vto"]
+[ext_resource type="Texture2D" uid="uid://cu1w32ps07mrp" path="res://Art/hpbar_1.png" id="13_3jf1l"]
+[ext_resource type="Texture2D" uid="uid://ckuowottysfto" path="res://Art/hpbar_2.png" id="14_356ba"]
+[ext_resource type="Texture2D" uid="uid://bc75rkifbiybc" path="res://Art/hpbar_3.png" id="15_i4lct"]
+[ext_resource type="Texture2D" uid="uid://d06jssfid67fc" path="res://Art/hpbar_4.png" id="16_iyesh"]
+[ext_resource type="Texture2D" uid="uid://b3gqcusnmb35x" path="res://Art/aberationbar_1.png" id="17_i1pr2"]
+[ext_resource type="Texture2D" uid="uid://d0bbrdv55b2ae" path="res://Art/aberationbar_2.png" id="18_4f4ik"]
+[ext_resource type="Texture2D" uid="uid://dco8elo3eg3id" path="res://Art/aberationbar_3.png" id="19_khs3t"]
+[ext_resource type="Texture2D" uid="uid://cqw5ps4oi0xk4" path="res://Art/aberationbar_4.png" id="20_0iyqm"]
+[ext_resource type="Texture2D" uid="uid://dn0hvgfeq4dim" path="res://Art/aberationbar_5.png" id="21_jn8rg"]
+[ext_resource type="Texture2D" uid="uid://un1ma7p2rm7b" path="res://Art/aberationbar_6.png" id="22_umnjm"]
+[ext_resource type="Texture2D" uid="uid://dy81asqcaesd0" path="res://Art/aberationbar_7.png" id="23_4eqlp"]
+[ext_resource type="Texture2D" uid="uid://c864nsvqp4x75" path="res://Art/aberationbar_8.png" id="24_18uti"]
+[ext_resource type="Texture2D" uid="uid://ceign8piwr61b" path="res://Art/aberationbar_9.png" id="25_khy6b"]
+[ext_resource type="Texture2D" uid="uid://bgxk01x2p8cwb" path="res://Art/aberationbar_10.png" id="26_pti6k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kldst"]
 size = Vector2(20, 898.75)
@@ -149,3 +166,73 @@ offset_left = -79.0
 offset_top = -18.0
 offset_right = 751.0
 offset_bottom = 1164.0
+
+[node name="Hpbar5" type="Sprite2D" parent="."]
+z_index = 12
+position = Vector2(52, 162)
+texture = ExtResource("10_dahhg")
+
+[node name="Aberationbar0" type="Sprite2D" parent="."]
+z_index = 18
+position = Vector2(593, 163)
+texture = ExtResource("11_3so38")
+
+[node name="Hpbar0" type="Sprite2D" parent="."]
+position = Vector2(52, 162)
+texture = ExtResource("12_i0vto")
+
+[node name="Hpbar1" type="Sprite2D" parent="."]
+position = Vector2(52, 162)
+texture = ExtResource("13_3jf1l")
+
+[node name="Hpbar2" type="Sprite2D" parent="."]
+position = Vector2(52, 162)
+texture = ExtResource("14_356ba")
+
+[node name="Hpbar3" type="Sprite2D" parent="."]
+position = Vector2(52, 162)
+texture = ExtResource("15_i4lct")
+
+[node name="Hpbar4" type="Sprite2D" parent="."]
+position = Vector2(52, 162)
+texture = ExtResource("16_iyesh")
+
+[node name="Aberationbar1" type="Sprite2D" parent="."]
+position = Vector2(593, 163)
+texture = ExtResource("17_i1pr2")
+
+[node name="Aberationbar2" type="Sprite2D" parent="."]
+position = Vector2(593, 163)
+texture = ExtResource("18_4f4ik")
+
+[node name="Aberationbar3" type="Sprite2D" parent="."]
+position = Vector2(593, 163)
+texture = ExtResource("19_khs3t")
+
+[node name="Aberationbar4" type="Sprite2D" parent="."]
+position = Vector2(593, 163)
+texture = ExtResource("20_0iyqm")
+
+[node name="Aberationbar5" type="Sprite2D" parent="."]
+position = Vector2(593, 163)
+texture = ExtResource("21_jn8rg")
+
+[node name="Aberationbar6" type="Sprite2D" parent="."]
+position = Vector2(593, 163)
+texture = ExtResource("22_umnjm")
+
+[node name="Aberationbar7" type="Sprite2D" parent="."]
+position = Vector2(593, 163)
+texture = ExtResource("23_4eqlp")
+
+[node name="Aberationbar8" type="Sprite2D" parent="."]
+position = Vector2(593, 163)
+texture = ExtResource("24_18uti")
+
+[node name="Aberationbar9" type="Sprite2D" parent="."]
+position = Vector2(593, 163)
+texture = ExtResource("25_khy6b")
+
+[node name="Aberationbar10" type="Sprite2D" parent="."]
+position = Vector2(593, 163)
+texture = ExtResource("26_pti6k")
