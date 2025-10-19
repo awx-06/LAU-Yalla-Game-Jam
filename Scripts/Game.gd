@@ -32,6 +32,7 @@ var y_offset = BASE_Y_OFFSET
 var aberration_material: ShaderMaterial
 var aberration_timer = 0.0
 
+var withraw_timer = 0.0
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
@@ -47,6 +48,7 @@ func _ready():
 	
 	# Spawn first wave
 	spawn_wave()
+	
 
 func _process(delta):
 	# Spawn powerups periodically
@@ -61,10 +63,18 @@ func _process(delta):
 		aberration_timer -= delta
 		if aberration_timer <= 0:
 			reset_aberration()
+			start_withdraw()
+	
+	# Update withdraw effect
+	if withraw_timer > 0:
+		withraw_timer -= delta
+		if withraw_timer <= 0:
+			reset_withdraw()
 	
 	# Check if all enemies are defeated - simplified condition
 	if enemies_alive <= 0 and wave_cooldown <= 0:
 		print("All enemies defeated! Spawning next wave...")
+		# Check if powerup freeze is activated
 		if not player.time_freeze_active:
 			spawn_next_wave()
 
@@ -205,3 +215,14 @@ func check_aberration_powerup(powerup_count: int):
 		if player:
 			player.active_powerups["aberration_ready"] = true
 			print("Aberration powerup ready! Press SPACE to activate!")
+
+#Withdraw System functions
+func start_withdraw():
+	player.withdraw_active = true
+	withraw_timer = 5
+
+func reset_withdraw():
+	Input.warp_mouse(player.position)
+	player.withdraw_active = false
+	withraw_timer = 0
+	

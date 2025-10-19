@@ -1,7 +1,9 @@
 extends Area2D
 
+const BASE_SPEED = 500
+
 var dir = Vector2(1, 0)
-var speed = 500
+var speed = BASE_SPEED
 var is_player_bullet = false  # True if shot by player, false if shot by enemy
 
 # Called when the node enters the scene tree for the first time.

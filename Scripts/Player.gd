@@ -5,6 +5,7 @@ var bullet_scene = load("res://Scenes/Bullet.tscn")
 var bomb_scene = load("res://Scenes/Bomb.tscn")
 var shoot_cooldown = 0.0
 var shoot_delay = 0.1  # 100ms cooldown between shots
+var shoot_debuff_delay = 0.5
 var bomb_cooldown = 0.0
 var bomb_delay = 5.0  # 5 second cooldown between bombs
 var screen_limit;
@@ -24,6 +25,10 @@ var time_freeze_active = false
 var frozen_objects = []
 
 var health = 5
+
+#Withdraw System
+var withdraw_active = false
+var delayed_speed = 0.8
 
 # Invincibility system
 @export var invincibility_duration: float = 3.0  # Duration of invincibility in seconds
@@ -71,9 +76,15 @@ func _process(delta):
 	# Set mouse position to constrained position if it was outside bounds
 	if mouse_position.x != constrained_mouse_x or mouse_position.y != constrained_mouse_y:
 		Input.warp_mouse(Vector2(constrained_mouse_x, constrained_mouse_y))
+	var constrained_mouse_pos = Vector2(constrained_mouse_x, constrained_mouse_y)
 	
-	# Set player position to the constrained mouse position
-	self.position = Vector2(constrained_mouse_x, constrained_mouse_y)
+	#Slow mouse if withdraw active
+	if withdraw_active:
+		var follow_speed = delayed_speed
+		self.position = self.position.lerp(constrained_mouse_pos, delta * follow_speed)
+	else:
+		# Set player position to the constrained mouse position
+		self.position = Vector2(constrained_mouse_x, constrained_mouse_y)
 	
 	# Update shoot cooldown
 	if shoot_cooldown > 0:
@@ -87,18 +98,22 @@ func _process(delta):
 	if laser_cooldown > 0:
 		laser_cooldown -= delta
 	
-	# Auto-shoot lasers if powerup is active
-	if active_powerups.has("laser") and laser_cooldown <= 0:
-		shoot_lasers()
+	#Stop laser if withdraw active
+	if not withdraw_active:
+		# Auto-shoot lasers if powerup is active
+		if active_powerups.has("laser") and laser_cooldown <= 0:
+			shoot_lasers()
 	
 	# Handle left click shooting
 	if Input.is_action_just_pressed("left_click") and shoot_cooldown <= 0:
 		shoot()
 	
-	# Handle right click bomb (check if bomb cooldown is disabled by powerup)
-	var can_shoot_bomb = bomb_cooldown <= 0 or active_powerups.has("bomb_no_cooldown")
-	if Input.is_action_just_pressed("right_click") and can_shoot_bomb:
-		shoot_bomb()
+	#Stop bombs if withdraw active
+	if not withdraw_active:
+		# Handle right click bomb (check if bomb cooldown is disabled by powerup)
+		var can_shoot_bomb = bomb_cooldown <= 0 or active_powerups.has("bomb_no_cooldown")
+		if Input.is_action_just_pressed("right_click") and can_shoot_bomb:
+			shoot_bomb()
 	
 	# Handle space bar for aberration effect
 	if Input.is_action_just_pressed("ui_accept"):
@@ -144,7 +159,10 @@ func shoot():
 		get_parent().add_child(bullet)
 	
 	# Reset cooldown
-	shoot_cooldown = shoot_delay
+	if not withdraw_active:
+		shoot_cooldown = shoot_delay
+	else:
+		shoot_cooldown = shoot_debuff_delay #Debuff if withdraw active
 
 func shoot_bomb():
 	# Play bomb sound effect
