@@ -1,9 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://baoylrpwy0ubr"]
+[gd_scene load_steps=12 format=3 uid="uid://baoylrpwy0ubr"]
 
 [ext_resource type="Script" uid="uid://xoxc84oef28s" path="res://Scripts/Game.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://ceuk7o1qk5dq4" path="res://Scenes/Player.tscn" id="2"]
 [ext_resource type="Shader" uid="uid://jmdooi2l2vpo" path="res://Scenes/Game.gdshader" id="2_2irst"]
 [ext_resource type="PackedScene" uid="uid://cg3fpib33eea2" path="res://Scenes/Enemy.tscn" id="3"]
+[ext_resource type="Script" uid="uid://camoi8mtbgk6k" path="res://Scripts/BackgroundScroll.gd" id="3_bf53h"]
 [ext_resource type="Texture2D" uid="uid://chb6p43cckxx1" path="res://Art/swirly seamless space backround.png" id="3_fgofq"]
 [ext_resource type="PackedScene" path="res://ColorRect.tscn" id="4"]
 [ext_resource type="Script" uid="uid://brf7wgqsbfiky" path="res://PauseMenu.gd" id="5_b2bpf"]
@@ -45,8 +46,16 @@ offset_top = -510.0
 offset_right = 2475.0
 offset_bottom = 1173.0
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Background" type="Node2D" parent="."]
+script = ExtResource("3_bf53h")
+
+[node name="Sprite1" type="Sprite2D" parent="Background"]
 position = Vector2(340.00003, 34)
+scale = Vector2(1.1611111, 1.0381944)
+texture = ExtResource("3_fgofq")
+
+[node name="Sprite2" type="Sprite2D" parent="Background"]
+position = Vector2(340, -2956)
 scale = Vector2(1.1611111, 1.0381944)
 texture = ExtResource("3_fgofq")
 

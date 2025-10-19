@@ -210,6 +210,9 @@ func create_laser_visual(pos: Vector2):
 	timer.start()
 
 func activate_time_freeze():
+	if !time_freeze_active:
+		create_time_freeze_visual()
+	
 	print("TIME FREEZE ACTIVATED!")
 	time_freeze_active = true
 	
@@ -243,7 +246,7 @@ func activate_time_freeze():
 	print("Total frozen objects: ", frozen_objects.size())
 	
 	# Create visual effect
-	create_time_freeze_visual()
+	
 
 func deactivate_time_freeze():
 	print("TIME FREEZE DEACTIVATED!")
@@ -406,11 +409,12 @@ func game_over():
 
 	# Restart after a few seconds (longer to account for sound delay)
 	var restart_timer = Timer.new()
-	restart_timer.wait_time = 5.0  # Increased from 3.0 to 5.0
+	restart_timer.wait_time = 1  # Increased from 3.0 to 5.0
 	restart_timer.one_shot = true
+	restart_timer.process_mode = Timer.TIMER_PROCESS_IDLE
 	restart_timer.timeout.connect(func():
-		get_tree().reload_current_scene()
 		get_tree().paused = false
+		get_tree().reload_current_scene()
 	)
 	get_tree().current_scene.add_child(restart_timer)
 	restart_timer.start()
