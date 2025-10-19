@@ -114,7 +114,9 @@ func spawn_powerup(spawn_position):
 	# Set the powerup type
 	powerup.powerup_type = powerup_type
 	powerup.duration = 5.0  # 5 seconds duration
-	
+	#Set the powerup sprite
+	var powerup_sprite = load("res://Art/" + powerup.powerup_type + ".png")
+	powerup.get_node("Sprite2D").texture = powerup_sprite
 	# Spawn powerup at random position
 	#var viewport_size = get_viewport().get_visible_rect().size
 	powerup.position = spawn_position
