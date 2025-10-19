@@ -243,14 +243,17 @@ texture = ExtResource("26_pti6k")
 [node name="BaldiHead0" type="Sprite2D" parent="."]
 z_index = 100
 position = Vector2(555, 98)
+scale = Vector2(1.3, 1.3)
 texture = ExtResource("27_i4lct")
 
 [node name="BaldiHead1" type="Sprite2D" parent="."]
 z_index = 99
 position = Vector2(555, 98)
+scale = Vector2(1.3, 1.3)
 texture = ExtResource("28_iyesh")
 
 [node name="BaldiHead2" type="Sprite2D" parent="."]
 z_index = 99
 position = Vector2(555, 98)
+scale = Vector2(1.3, 1.3)
 texture = ExtResource("29_i1pr2")
