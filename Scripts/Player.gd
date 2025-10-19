@@ -421,36 +421,64 @@ func take_damage():
 func game_over():
 	print("GAME OVER!")
 
-	# Show Game Over message immediately
+	# --- Container setup ---
+	var game_over_container := VBoxContainer.new()
+	game_over_container.anchor_left = 0.5
+	game_over_container.anchor_top = 0.5
+	game_over_container.anchor_right = 0.5
+	game_over_container.anchor_bottom = 0.5
+	game_over_container.position = get_viewport().get_visible_rect().size / 2
+	game_over_container.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	game_over_container.grow_vertical = Control.GROW_DIRECTION_BOTH
+	game_over_container.alignment = BoxContainer.ALIGNMENT_CENTER
+	game_over_container.set_anchors_preset(Control.PRESET_CENTER)
+	game_over_container.z_index = 100
+	game_over_container.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	get_tree().current_scene.add_child(game_over_container)
+
+	# --- Label ---
 	var label = Label.new()
 	label.text = "GAME OVER"
 	label.add_theme_font_size_override("font_size", 64)
 	label.modulate = Color(1, 0, 0)
-	label.position = get_viewport().get_visible_rect().size / 2 - Vector2(150, 50)
-	label.z_index = 100
-	get_tree().current_scene.add_child(label)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	game_over_container.add_child(label)
 
-	# Wait for death sound to finish before pausing (assuming death sound is ~2 seconds)
+	# --- Buttons ---
+	var restart_button = Button.new()
+	restart_button.text = "Restart"
+	restart_button.custom_minimum_size = Vector2(150, 40)
+	restart_button.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	game_over_container.add_child(restart_button)
+
+	var exit_button = Button.new()
+	exit_button.text = "Return to Main Menu"
+	exit_button.custom_minimum_size = Vector2(150, 40)
+	exit_button.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	game_over_container.add_child(exit_button)
+
+	# --- Signals ---
+	restart_button.pressed.connect(func():
+		get_tree().paused = false
+		get_tree().reload_current_scene()
+	)
+
+	exit_button.pressed.connect(func():
+		get_tree().paused = false
+		get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
+	)
+
+	# --- Pause after a small delay ---
 	var pause_timer = Timer.new()
-	pause_timer.wait_time = 0.9  # Give extra time for death sound to complete
+	pause_timer.wait_time = 0.3
 	pause_timer.one_shot = true
 	pause_timer.timeout.connect(func():
 		get_tree().paused = true
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	)
 	get_tree().current_scene.add_child(pause_timer)
 	pause_timer.start()
 
-	# Restart after a few seconds (longer to account for sound delay)
-	var restart_timer = Timer.new()
-	restart_timer.wait_time = 1  # Increased from 3.0 to 5.0
-	restart_timer.one_shot = true
-	restart_timer.process_mode = Timer.TIMER_PROCESS_IDLE
-	restart_timer.timeout.connect(func():
-		get_tree().paused = false
-		get_tree().reload_current_scene()
-	)
-	get_tree().current_scene.add_child(restart_timer)
-	restart_timer.start()
 
 func activate_invincibility():
 	"""Activate invincibility for the set duration"""
