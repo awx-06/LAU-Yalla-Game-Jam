@@ -1,0 +1,71 @@
+[gd_scene load_steps=5 format=3 uid="uid://bsl67hx5v3wkp"]
+
+[ext_resource type="Script" uid="uid://5c2ix6pouw11" path="res://Scripts/CG.gd" id="1_38aq8"]
+[ext_resource type="Texture2D" uid="uid://bahb3e1eyung4" path="res://Art/cg/1.png" id="1_lx2cb"]
+[ext_resource type="Texture2D" uid="uid://qwyxpo3mc1as" path="res://Art/cg/2.png" id="2_38aq8"]
+[ext_resource type="Texture2D" uid="uid://d3xp7md740bi2" path="res://Art/cg/3.png" id="3_e1oqw"]
+
+[node name="Cg" type="Node2D"]
+script = ExtResource("1_38aq8")
+
+[node name="1" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(360, 480)
+texture = ExtResource("1_lx2cb")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="1"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -687.0
+offset_top = -575.0
+offset_right = -17.0
+offset_bottom = -480.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Baldy: 	“Indeed, it has come to this…
+				They ran me dry of my money, my men, most of my weapons… but now… they have committed the worst of sins… 
+				They are coming for MY DRUGS, MY ALCOHOL, AND ME!
+"
+
+[node name="2" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(360, 480)
+texture = ExtResource("2_38aq8")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="2"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -639.0
+offset_top = -537.0
+offset_right = -44.0
+offset_bottom = -480.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "It won’t be THAT easy, I promise that much at least!
+"
+horizontal_alignment = 1
+
+[node name="3" type="Sprite2D" parent="."]
+position = Vector2(360, 480)
+texture = ExtResource("3_e1oqw")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="3"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -647.0
+offset_top = -532.0
+offset_right = -34.0
+offset_bottom = -480.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "These pigs won’t know what hit 'em!"
+horizontal_alignment = 1

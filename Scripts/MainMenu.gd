@@ -18,7 +18,8 @@ func _ready():
 	volume_slider.value = db_to_linear(AudioServer.get_bus_volume_db(0)) * 100.0
 
 func _on_play_pressed():
-	get_tree().change_scene_to_file("res://scenes/Game.tscn")
+	get_tree().change_scene_to_file("res://Scenes/CG.tscn")
+	# get_tree().change_scene_to_file("res://Scenes/Game.tscn")
 
 func _on_settings_pressed():
 	main_menu.visible = false

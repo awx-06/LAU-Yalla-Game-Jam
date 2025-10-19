@@ -400,7 +400,8 @@ func take_damage():
 	
 	print("PLAYER TOOK DAMAGE")
 	get_parent().get_node("Hpbar" + str(health)).z_index = 99
-	health -= 1
+	if health > 0:
+		health -= 1
 	get_parent().get_node("Hpbar" + str(health)).z_index = 100
 	print("Health remaining: ", health)
 
