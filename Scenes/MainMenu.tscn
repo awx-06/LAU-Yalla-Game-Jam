@@ -1,6 +1,23 @@
-[gd_scene load_steps=2 format=3 uid="uid://b10xtepfqt16j"]
+[gd_scene load_steps=7 format=3 uid="uid://b10xtepfqt16j"]
 
 [ext_resource type="Script" uid="uid://duqt0djviad4q" path="res://Scripts/MainMenu.gd" id="1_tt5f1"]
+[ext_resource type="Texture2D" uid="uid://msvli1w74ms3" path="res://Art/baldy's bad trip ui-01.png" id="2_853f1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghw46"]
+atlas = ExtResource("2_853f1")
+region = Rect2(1143.7385, 2561.4358, 706.34424, 194.87183)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_df05h"]
+atlas = ExtResource("2_853f1")
+region = Rect2(1192, 2816, 616, 136)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8um5k"]
+atlas = ExtResource("2_853f1")
+region = Rect2(1328, 3032, 344, 136)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8saeu"]
+atlas = ExtResource("2_853f1")
+region = Rect2(424, 1608, 2152, 784)
 
 [node name="MainMenu" type="Node2D"]
 
@@ -13,32 +30,44 @@ script = ExtResource("1_tt5f1")
 
 [node name="ColorRect" type="ColorRect" parent="UI"]
 layout_mode = 0
-color = Color(0, 0, 0, 0.15294118)
+offset_left = -1.0
+offset_top = -6.0
+offset_right = 721.0
+offset_bottom = 951.0
+color = Color(0.1764706, 0.1764706, 0.1764706, 1)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI"]
 layout_mode = 0
-offset_left = 160.0
-offset_top = 309.0
-offset_right = 536.0
-offset_bottom = 576.0
-theme_override_constants/separation = 15
-
-[node name="Title" type="Label" parent="UI/VBoxContainer"]
-layout_mode = 2
-text = "The Bad Trip"
-horizontal_alignment = 1
+offset_left = 247.0
+offset_top = 401.0
+offset_right = 961.0
+offset_bottom = 1091.0
+scale = Vector2(0.3, 0.3)
+theme_override_constants/separation = 100
 
 [node name="Play" type="Button" parent="UI/VBoxContainer"]
 layout_mode = 2
-text = "Play"
+icon = SubResource("AtlasTexture_ghw46")
+icon_alignment = 1
 
 [node name="Settings" type="Button" parent="UI/VBoxContainer"]
 layout_mode = 2
-text = "Settings"
+icon = SubResource("AtlasTexture_df05h")
+icon_alignment = 1
 
 [node name="Quit" type="Button" parent="UI/VBoxContainer"]
 layout_mode = 2
-text = "Quit"
+icon = SubResource("AtlasTexture_8um5k")
+icon_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UI"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 89.0
+offset_right = 2192.0
+offset_bottom = 992.0
+scale = Vector2(0.3, 0.3)
+texture = SubResource("AtlasTexture_8saeu")
 
 [node name="SettingsPanel" type="Control" parent="UI"]
 visible = false
@@ -77,3 +106,8 @@ text = "Audio"
 
 [node name="VolumeSlider" type="HSlider" parent="UI/SettingsPanel/VBoxContainer"]
 layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="UI"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
