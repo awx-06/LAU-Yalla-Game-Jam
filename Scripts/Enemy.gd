@@ -18,23 +18,40 @@ var y_offset = BASE_Y_OFFSET
 var enemy_placed = 0
 var enemy_position
 
+# Wobbling variables
+var wobble_speed = 2.0  # Speed of wobbling
+var wobble_amplitude = 45.0  # Maximum rotation in degrees
+var wobble_time = 0.0  # Time counter for wobbling
+
 func _ready():
 	set_random_sprite()
 	randomize()
 	shoot_interval = randf_range(1.0, 3.0) #randomize shooting interval between 1.0 and 3.0 seconds
+	wobble_speed = randf_range(1.0, 4.0)  # Randomize wobble speed between 1.0 and 4.0
 	$Timer.set_wait_time(shoot_interval)
 	$Timer.start()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	pass
+	# Only wobble if not frozen
+	if !is_freezed:
+		wobble_time += delta * wobble_speed
+		# Create a sine wave wobble between -45 and +45 degrees
+		var wobble_rotation = sin(wobble_time) * wobble_amplitude
+		rotation_degrees = wobble_rotation
 
 func set_random_sprite():
-	if randi() % 2 == 0:
-		sprite.texture = preload("res://Art/human cop.png")
-	else:
-		sprite.texture = preload("res://Art/police octopus.png")
+	var cop_sprites = [
+		preload("res://Art/human cop.png"),
+		preload("res://Art/police octopus.png"),
+		preload("res://Art/alien cop.png"),
+		preload("res://Art/pig cop.png")
+	]
+	
+	# Randomly select one of the four cop sprites with equal probability
+	var random_index = randi() % cop_sprites.size()
+	sprite.texture = cop_sprites[random_index]
 	
 func get_random_spawn_position():
 	var screen_size = get_viewport_rect().size
@@ -58,6 +75,9 @@ func get_random_spawn_position():
 	return pos
 
 func spawn_bullets():
+	# Play enemy gunshot sound
+	AudioManager.play_police_gunshot()
+	
 	# Shoot 1 bullet in front of the enemy
 	var bullet = bullet_scene.instantiate()
 	bullet.position = self.position
@@ -76,6 +96,10 @@ func take_damage():
 	# Handle enemy taking damage
 	print("ENEMY TOOK DAMAGE")
 	print(randf())
+	
+	# Play enemy death sound
+	AudioManager.play_police_death()
+	
 	if randf() - 0.25 <= (game.expected_powerup / max(game.enemy_count, 1)):
 		game.spawn_powerup(self.position)
 	

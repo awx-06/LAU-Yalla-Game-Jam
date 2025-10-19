@@ -12,7 +12,7 @@ var laser_powerup_scene = load("res://Scenes/LaserPowerup.tscn")
 var time_freeze_powerup_scene = load("res://Scenes/TimeFreezePowerup.tscn")
 var powerup_spawn_timer = 0.0
 var powerup_spawn_interval = 8.0  # Spawn powerup every 8 seconds
-var expected_powerup = 10
+var expected_powerup = 20
 var enemy_count = ENEMY_BASE_COUNT
 var enemy_list = []
 
@@ -26,9 +26,19 @@ var wave_cooldown_duration = 1.0  # 1 second cooldown between waves
 var x_offset = BASE_X_OFFSET
 var y_offset = BASE_Y_OFFSET
 
+# Aberration system
+var aberration_material: ShaderMaterial
+var aberration_timer = 0.0
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	
+	# Start background music
+	AudioManager.play_background_music()
+	
+	# Setup aberration system
+	setup_aberration_system()
 	
 	# Create wave display label
 	create_wave_label()
@@ -43,6 +53,12 @@ func _process(delta):
 	# Update wave cooldown
 	if wave_cooldown > 0:
 		wave_cooldown -= delta
+	
+	# Update aberration effect
+	if aberration_timer > 0:
+		aberration_timer -= delta
+		if aberration_timer <= 0:
+			reset_aberration()
 	
 	# Check if all enemies are defeated - simplified condition
 	if enemies_alive <= 0 and wave_cooldown <= 0:
@@ -97,8 +113,15 @@ func create_wave_label():
 	wave_label.text = "Wave: " + str(current_wave)
 	wave_label.add_theme_font_size_override("font_size", 32)
 	wave_label.modulate = Color(1, 1, 0)  # Yellow color
-	wave_label.position = Vector2(20, 60)  # Below health label
 	wave_label.z_index = 100
+	
+	# Center the label properly
+	var screen_size = get_viewport_rect().size
+	wave_label.position = Vector2(
+		screen_size.x / 2 - 100,  # Center horizontally (subtract half label width)
+		60  # Distance from top
+	)
+	
 	add_child(wave_label)
 
 func spawn_wave():
@@ -109,7 +132,7 @@ func spawn_wave():
 	x_offset = BASE_X_OFFSET
 	y_offset = BASE_Y_OFFSET
 	
-	# Random enemy count for this wave (increases with wave number)
+	#random enemy count for wave
 	var min_enemies = 8 + (current_wave * 1)
 	var max_enemies = 12 + (current_wave * 2)
 	enemy_count = randi_range(min_enemies, max_enemies)
@@ -137,3 +160,45 @@ func spawn_next_wave():
 func enemy_died():
 	enemies_alive -= 1
 	print("Enemy died! Enemies remaining: ", enemies_alive)
+
+func setup_aberration_system():
+	"""Setup the aberration shader material"""
+	# Find the ColorRect node called "filter" that has the shader
+	var color_rect = get_node_or_null("filter")
+	if color_rect and color_rect.material:
+		aberration_material = color_rect.material as ShaderMaterial
+		print("Aberration system setup complete!")
+		print("Found filter node: ", color_rect.name)
+	else:
+		print("Could not find filter node or material!")
+
+func set_max_aberration():
+	"""Set aberration to maximum value"""
+	if aberration_material:
+		aberration_material.set_shader_parameter("aberration", 1.0)  # Max aberration
+		
+		# Get aberration duration from Player's invincibility duration
+		var player = get_node_or_null("Player")
+		var aberration_duration = 2.0  # Default fallback
+		if player and player.has_method("get") and player.get("invincibility_duration"):
+			aberration_duration = player.invincibility_duration
+		
+		aberration_timer = aberration_duration
+		print("Max aberration activated for ", aberration_duration, " seconds!")
+
+func reset_aberration():
+	"""Reset aberration to normal value"""
+	if aberration_material:
+		aberration_material.set_shader_parameter("aberration", 0.03)  # Normal aberration
+		print("Aberration reset to normal (0.03)!")
+	else:
+		print("No aberration material found to reset!")
+
+func check_aberration_powerup(powerup_count: int):
+	"""Check if player should get aberration powerup (multiples of 10)"""
+	if powerup_count > 0 and powerup_count % 10 == 0:
+		# Give aberration ready powerup
+		var player = get_node_or_null("Player")
+		if player:
+			player.active_powerups["aberration_ready"] = true
+			print("Aberration powerup ready! Press SPACE to activate!")
