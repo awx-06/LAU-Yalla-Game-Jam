@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ceuk7o1qk5dq4" path="res://Scenes/Player.tscn" id="2"]
 [ext_resource type="Shader" uid="uid://jmdooi2l2vpo" path="res://Scenes/Game.gdshader" id="2_2irst"]
 [ext_resource type="PackedScene" uid="uid://cg3fpib33eea2" path="res://Scenes/Enemy.tscn" id="3"]
-[ext_resource type="Script" path="res://Scripts/BackgroundScroll.gd" id="3_bf53h"]
+[ext_resource type="Script" uid="uid://camoi8mtbgk6k" path="res://Scripts/BackgroundScroll.gd" id="3_bf53h"]
 [ext_resource type="Texture2D" uid="uid://chb6p43cckxx1" path="res://Art/swirly seamless space backround.png" id="3_fgofq"]
 [ext_resource type="PackedScene" path="res://ColorRect.tscn" id="4"]
 [ext_resource type="Script" uid="uid://brf7wgqsbfiky" path="res://PauseMenu.gd" id="5_b2bpf"]
@@ -29,10 +29,10 @@
 [ext_resource type="Texture2D" uid="uid://b5w5karbiufte" path="res://Art/baldi_head0.png" id="27_i4lct"]
 [ext_resource type="Texture2D" uid="uid://glh2lqwg4qs4" path="res://Art/baldi_head1.png" id="28_iyesh"]
 [ext_resource type="Texture2D" uid="uid://by4vw7byirijw" path="res://Art/baldi_head2.png" id="29_i1pr2"]
-[ext_resource type="PackedScene" uid="uid://b1dyg0q7iqvp5" path="res://Scenes/laser_cooldown.tscn" id="30_khs3t"]
-[ext_resource type="PackedScene" uid="uid://l4dtghkow8q6" path="res://Scenes/time_freeze_cooldown.tscn" id="31_0iyqm"]
-[ext_resource type="PackedScene" uid="uid://b6mu5nmol76fu" path="res://Scenes/double_shot_cooldown.tscn" id="32_jn8rg"]
-[ext_resource type="PackedScene" uid="uid://3mk0cdg8ohm7" path="res://Scenes/bomb_no_cooldown_cooldown.tscn" id="33_umnjm"]
+[ext_resource type="PackedScene" path="res://Scenes/laser_cooldown.tscn" id="30_khs3t"]
+[ext_resource type="PackedScene" path="res://Scenes/time_freeze_cooldown.tscn" id="31_0iyqm"]
+[ext_resource type="PackedScene" path="res://Scenes/double_shot_cooldown.tscn" id="32_jn8rg"]
+[ext_resource type="PackedScene" path="res://Scenes/bomb_no_cooldown_cooldown.tscn" id="33_umnjm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kldst"]
 size = Vector2(20, 898.75)

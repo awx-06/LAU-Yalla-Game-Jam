@@ -1,6 +1,7 @@
 extends Node
 
 @onready var pause_menu = $"../PauseLayer/PauseMenu"
+@onready var mainMenuScene = preload("res://Scenes/MainMenu.tscn")
 
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -38,4 +39,4 @@ func _on_main_menu():
 	tree.paused = false
 	pause_menu.visible = false
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
+	get_tree().change_scene_to_packed(mainMenuScene)
