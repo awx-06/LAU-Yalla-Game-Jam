@@ -54,7 +54,6 @@ func set_random_sprite():
 	sprite.texture = cop_sprites[random_index]
 	
 func get_random_spawn_position():
-	var screen_size = get_viewport_rect().size
 	var side = randi() % 3  # 0 = top, 1 = right, 2 = left
 	var pos = Vector2.ZERO
 	
