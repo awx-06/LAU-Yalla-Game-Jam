@@ -210,6 +210,9 @@ func create_laser_visual(pos: Vector2):
 	timer.start()
 
 func activate_time_freeze():
+	if not time_freeze_active:
+		# Create visual effect
+		create_time_freeze_visual()
 	print("TIME FREEZE ACTIVATED!")
 	time_freeze_active = true
 	
@@ -242,8 +245,7 @@ func activate_time_freeze():
 	print("Froze ", bullets_frozen, " enemy bullets")
 	print("Total frozen objects: ", frozen_objects.size())
 	
-	# Create visual effect
-	create_time_freeze_visual()
+	
 
 func deactivate_time_freeze():
 	print("TIME FREEZE DEACTIVATED!")

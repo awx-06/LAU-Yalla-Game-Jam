@@ -5,6 +5,8 @@ const BASE_Y_OFFSET = 300
 const BASE_X_OFFSET = 70
 const DEFAULT_SPEED = 3
 
+@onready var player: CharacterBody2D = $Player
+
 var enemy_scene = load("res://Scenes/Enemy.tscn")
 var bomb_powerup_scene = load("res://Scenes/Powerup.tscn")
 var double_shot_powerup_scene = load("res://Scenes/DoubleShotPowerup.tscn")
@@ -63,7 +65,8 @@ func _process(delta):
 	# Check if all enemies are defeated - simplified condition
 	if enemies_alive <= 0 and wave_cooldown <= 0:
 		print("All enemies defeated! Spawning next wave...")
-		spawn_next_wave()
+		if not player.time_freeze_active:
+			spawn_next_wave()
 
 func animate_to_position(enemy, new_position, speed):
 	var tween = get_tree().create_tween()
