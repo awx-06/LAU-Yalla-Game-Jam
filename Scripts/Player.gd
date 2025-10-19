@@ -327,7 +327,7 @@ func create_time_freeze_visual():
 
 func give_powerup(powerup_type: String, duration: float):
 	print("Powerup received: ", powerup_type, " for ", duration, " seconds")
-	
+	get_parent().get_node(powerup_type + "_cooldown").get_node("AnimationPlayer").play("cooldown")
 	# Increment total powerup counter
 	if total_powerups_collected != 10:
 		get_parent().get_node("Aberationbar"+str(total_powerups_collected)).z_index = 99
@@ -379,6 +379,7 @@ func give_powerup(powerup_type: String, duration: float):
 
 func remove_powerup(powerup_type: String):
 	print("Powerup expired: ", powerup_type)
+	get_parent().get_node(powerup_type + "_cooldown").get_node("AnimationPlayer").play("RESET")
 	active_powerups.erase(powerup_type)
 	
 	# Handle double shot count reset
