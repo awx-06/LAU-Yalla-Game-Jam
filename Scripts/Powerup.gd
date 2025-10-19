@@ -25,5 +25,6 @@ func _on_area_entered(area):
 		print("Powerup collected: ", powerup_type)
 		# Give powerup to player
 		area.get_parent().give_powerup(powerup_type, duration)
+		
 		# Remove the powerup
 		queue_free()

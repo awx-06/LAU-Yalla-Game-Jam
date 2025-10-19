@@ -25,6 +25,14 @@ var frozen_objects = []
 
 var health = 5
 
+# Invincibility system
+@export var invincibility_duration: float = 3.0  # Duration of invincibility in seconds
+var is_invincible = false
+var invincibility_timer = 0.0
+
+# Powerup counter for aberration system
+var total_powerups_collected = 0
+
 # Called when the node enters the scene tree for the first time.
 var health_label
 
@@ -48,6 +56,13 @@ func _ready():
 
 func _process(delta):
 	var mouse_position = get_global_mouse_position()
+	
+	# Update invincibility timer
+	if is_invincible:
+		invincibility_timer -= delta
+		if invincibility_timer <= 0:
+			is_invincible = false
+			print("Invincibility ended!")
 	
 	# Constrain mouse position to screen bounds
 	var constrained_mouse_x = clamp(mouse_position.x, 0, screen_limit.x)
@@ -77,19 +92,33 @@ func _process(delta):
 		shoot_lasers()
 	
 	# Handle left click shooting
-	if (Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("left_click")) and shoot_cooldown <= 0:
+	if Input.is_action_just_pressed("left_click") and shoot_cooldown <= 0:
 		shoot()
 	
 	# Handle right click bomb (check if bomb cooldown is disabled by powerup)
 	var can_shoot_bomb = bomb_cooldown <= 0 or active_powerups.has("bomb_no_cooldown")
 	if Input.is_action_just_pressed("right_click") and can_shoot_bomb:
 		shoot_bomb()
+	
+	# Handle space bar for aberration effect
+	if Input.is_action_just_pressed("ui_accept"):
+		print("SPACE pressed! Aberration ready: ", active_powerups.has("aberration_ready"))
+		if active_powerups.has("aberration_ready"):
+			trigger_aberration_effect()
+		else:
+			print("No aberration powerup ready. Total collected: ", total_powerups_collected)
 
 func shoot():
 	# Determine how many bullets to shoot (doubles each time)
 	var bullets_to_shoot = 1
 	if active_powerups.has("double_shot"):
 		bullets_to_shoot = min(pow(2, double_shot_count), max_double_shot)
+	
+	# Play appropriate sound effect
+	if bullets_to_shoot > 1:
+		AudioManager.play_player_doubleshot()
+	else:
+		AudioManager.play_player_shot()
 	
 	# Shoot the determined number of bullets simultaneously
 	for i in range(bullets_to_shoot):
@@ -118,6 +147,9 @@ func shoot():
 	shoot_cooldown = shoot_delay
 
 func shoot_bomb():
+	# Play bomb sound effect
+	AudioManager.play_player_bomb()
+	
 	var bomb = bomb_scene.instantiate()
 	bomb.position = self.position
 	
@@ -130,6 +162,9 @@ func shoot_bomb():
 
 func shoot_lasers():
 	print("LASERS FIRED!")
+	
+	# Play laser sound effect
+	AudioManager.play_player_laser()
 	
 	# Get all enemies
 	var enemies = get_tree().get_nodes_in_group("ENEMIES")
@@ -272,6 +307,15 @@ func create_time_freeze_visual():
 func give_powerup(powerup_type: String, duration: float):
 	print("Powerup received: ", powerup_type, " for ", duration, " seconds")
 	
+	# Increment total powerup counter
+	total_powerups_collected += 1
+	print("Total powerups collected: ", total_powerups_collected)
+	
+	# Check for aberration powerup (multiples of 10)
+	if total_powerups_collected % 10 == 0:
+		active_powerups["aberration_ready"] = true
+		print("Aberration powerup ready! Press SPACE to activate!")
+	
 	# Handle different powerup types
 	if powerup_type == "double_shot":
 		# Increase double shot count (up to max)
@@ -316,9 +360,20 @@ func remove_powerup(powerup_type: String):
 		powerup_timers.erase(powerup_type)
 
 func take_damage():
+	# Check if player is invincible
+	if is_invincible:
+		print("Player is invincible! Damage blocked!")
+		return
+	
 	print("PLAYER TOOK DAMAGE")
 	health -= 1
 	print("Health remaining: ", health)
+
+	# Play appropriate sound effect
+	if health <= 0:
+		AudioManager.play_player_death()
+	else:
+		AudioManager.play_player_hurt()
 
 	# Update health display
 	if health_label:
@@ -330,10 +385,7 @@ func take_damage():
 func game_over():
 	print("GAME OVER!")
 
-	# Option 1: Pause the whole game
-	get_tree().paused = true
-
-	# Option 2 (optional): Show a Game Over message
+	# Show Game Over message immediately
 	var label = Label.new()
 	label.text = "GAME OVER"
 	label.add_theme_font_size_override("font_size", 64)
@@ -342,13 +394,44 @@ func game_over():
 	label.z_index = 100
 	get_tree().current_scene.add_child(label)
 
-	# Option 3 (optional): Restart after a few seconds
-	var timer = Timer.new()
-	timer.wait_time = 3.0
-	timer.one_shot = true
-	timer.timeout.connect(func():
+	# Wait for death sound to finish before pausing (assuming death sound is ~2 seconds)
+	var pause_timer = Timer.new()
+	pause_timer.wait_time = 0.9  # Give extra time for death sound to complete
+	pause_timer.one_shot = true
+	pause_timer.timeout.connect(func():
+		get_tree().paused = true
+	)
+	get_tree().current_scene.add_child(pause_timer)
+	pause_timer.start()
+
+	# Restart after a few seconds (longer to account for sound delay)
+	var restart_timer = Timer.new()
+	restart_timer.wait_time = 5.0  # Increased from 3.0 to 5.0
+	restart_timer.one_shot = true
+	restart_timer.timeout.connect(func():
 		get_tree().reload_current_scene()
 		get_tree().paused = false
 	)
-	get_tree().current_scene.add_child(timer)
-	timer.start()
+	get_tree().current_scene.add_child(restart_timer)
+	restart_timer.start()
+
+func activate_invincibility():
+	"""Activate invincibility for the set duration"""
+	is_invincible = true
+	invincibility_timer = invincibility_duration
+	print("Invincibility activated for ", invincibility_duration, " seconds!")
+
+func trigger_aberration_effect():
+	"""Trigger the aberration effect and invincibility"""
+	print("Should be max aberration!")
+	
+	# Activate invincibility
+	activate_invincibility()
+	
+	# Trigger aberration effect in the game scene
+	var game_scene = get_tree().current_scene
+	if game_scene.has_method("set_max_aberration"):
+		game_scene.set_max_aberration()
+	
+	# Remove the aberration ready powerup
+	active_powerups.erase("aberration_ready")
