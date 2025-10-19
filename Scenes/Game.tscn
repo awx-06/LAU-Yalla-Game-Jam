@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://baoylrpwy0ubr"]
+[gd_scene load_steps=32 format=3 uid="uid://baoylrpwy0ubr"]
 
 [ext_resource type="Script" uid="uid://xoxc84oef28s" path="res://Scripts/Game.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://ceuk7o1qk5dq4" path="res://Scenes/Player.tscn" id="2"]
@@ -26,6 +26,9 @@
 [ext_resource type="Texture2D" uid="uid://c864nsvqp4x75" path="res://Art/aberationbar_8.png" id="24_18uti"]
 [ext_resource type="Texture2D" uid="uid://ceign8piwr61b" path="res://Art/aberationbar_9.png" id="25_khy6b"]
 [ext_resource type="Texture2D" uid="uid://bgxk01x2p8cwb" path="res://Art/aberationbar_10.png" id="26_pti6k"]
+[ext_resource type="Texture2D" uid="uid://b5w5karbiufte" path="res://Art/baldi_head0.png" id="27_i4lct"]
+[ext_resource type="Texture2D" uid="uid://glh2lqwg4qs4" path="res://Art/baldi_head1.png" id="28_iyesh"]
+[ext_resource type="Texture2D" uid="uid://by4vw7byirijw" path="res://Art/baldi_head2.png" id="29_i1pr2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kldst"]
 size = Vector2(20, 898.75)
@@ -236,3 +239,21 @@ texture = ExtResource("25_khy6b")
 [node name="Aberationbar10" type="Sprite2D" parent="."]
 position = Vector2(593, 163)
 texture = ExtResource("26_pti6k")
+
+[node name="BaldiHead0" type="Sprite2D" parent="."]
+z_index = 100
+position = Vector2(555, 98)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("27_i4lct")
+
+[node name="BaldiHead1" type="Sprite2D" parent="."]
+z_index = 99
+position = Vector2(555, 98)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("28_iyesh")
+
+[node name="BaldiHead2" type="Sprite2D" parent="."]
+z_index = 99
+position = Vector2(555, 98)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("29_i1pr2")

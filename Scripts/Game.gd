@@ -203,6 +203,8 @@ func set_max_aberration():
 
 func reset_aberration():
 	"""Reset aberration to normal value"""
+	player.total_powerups_collected = 0
+	get_node("Aberationbar10").z_index = 99
 	if aberration_material:
 		aberration_material.set_shader_parameter("aberration", 0.03)  # Normal aberration
 		print("Aberration reset to normal (0.03)!")
@@ -220,6 +222,9 @@ func check_aberration_powerup(powerup_count: int):
 
 #Withdraw System functions
 func start_withdraw():
+	get_node("Aberationbar0").z_index = 100
+	get_node("BaldiHead0").z_index = 100
+	get_node("BaldiHead2").z_index = 99
 	player.withdraw_active = true
 	withraw_timer = 5
 
