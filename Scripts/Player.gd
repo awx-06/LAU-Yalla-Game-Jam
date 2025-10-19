@@ -332,6 +332,15 @@ func give_powerup(powerup_type: String, duration: float):
 	if total_powerups_collected != 10:
 		get_parent().get_node("Aberationbar"+str(total_powerups_collected)).z_index = 99
 		total_powerups_collected += 1
+		if total_powerups_collected < 5:
+			get_parent().get_node("BaldiHead2").z_index = 99
+			get_parent().get_node("BaldiHead0").z_index = 100
+		elif total_powerups_collected < 10:
+			get_parent().get_node("BaldiHead0").z_index = 99
+			get_parent().get_node("BaldiHead1").z_index = 100
+		else:
+			get_parent().get_node("BaldiHead1").z_index = 99
+			get_parent().get_node("BaldiHead2").z_index = 100
 		get_parent().get_node("Aberationbar"+str(total_powerups_collected)).z_index = 100
 		print("Total powerups collected: ", total_powerups_collected)
 	

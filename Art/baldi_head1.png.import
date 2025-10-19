@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b5w5karbiufte"
-path="res://.godot/imported/baldi head default 64 x 64.png-571e096d59f5d4e193a0744668780802.ctex"
+uid="uid://glh2lqwg4qs4"
+path="res://.godot/imported/baldi_head1.png-aeb93388f6f058b6225be807c451fd3d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/baldi head default 64 x 64.png"
-dest_files=["res://.godot/imported/baldi head default 64 x 64.png-571e096d59f5d4e193a0744668780802.ctex"]
+source_file="res://Art/baldi_head1.png"
+dest_files=["res://.godot/imported/baldi_head1.png-aeb93388f6f058b6225be807c451fd3d.ctex"]
 
 [params]
 
