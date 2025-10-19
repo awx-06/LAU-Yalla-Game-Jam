@@ -9,6 +9,7 @@ var shoot_debuff_delay = 0.5
 var bomb_cooldown = 0.0
 var bomb_delay = 5.0  # 5 second cooldown between bombs
 var screen_limit;
+var aberration_label: Label
 
 # Powerup system
 var active_powerups = {}
@@ -120,6 +121,10 @@ func _process(delta):
 		print("SPACE pressed! Aberration ready: ", active_powerups.has("aberration_ready"))
 		if active_powerups.has("aberration_ready"):
 			trigger_aberration_effect()
+			# Remove label
+			if aberration_label:
+				aberration_label.queue_free()
+				aberration_label = null
 			
 		else:
 			print("No aberration powerup ready. Total collected: ", total_powerups_collected)
@@ -348,6 +353,27 @@ func give_powerup(powerup_type: String, duration: float):
 	if total_powerups_collected % 10 == 0:
 		active_powerups["aberration_ready"] = true
 		print("Aberration powerup ready! Press SPACE to activate!")
+		
+		# Create the flashing label
+		if aberration_label == null:
+			aberration_label = Label.new()
+			aberration_label.text = "PRESS SPACE TO ACTIVATE!"
+			aberration_label.add_theme_font_size_override("font_size", 28)
+			aberration_label.modulate = Color(1, 1, 0)  # yellow
+			aberration_label.anchor_left = 0.5
+			aberration_label.anchor_top = 0.9
+			aberration_label.anchor_right = 0.5
+			aberration_label.anchor_bottom = 0.9
+			aberration_label.position = get_viewport().get_visible_rect().size / 2 + Vector2(-170, 150)
+			aberration_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			aberration_label.z_index = 100
+			get_tree().current_scene.add_child(aberration_label)
+
+			# Add flashing tween
+			var tween := create_tween()
+			tween.set_loops()  # infinite
+			tween.tween_property(aberration_label, "modulate:a", 0.2, 0.5)
+			tween.tween_property(aberration_label, "modulate:a", 1.0, 0.5)
 	
 	# Handle different powerup types
 	if powerup_type == "double_shot":
