@@ -74,9 +74,9 @@ func _process(delta):
 	var constrained_mouse_x = clamp(mouse_position.x, 0, screen_limit.x)
 	var constrained_mouse_y = clamp(mouse_position.y, screen_limit.y * 2/3, screen_limit.y)
 	
-	# Set mouse position to constrained position if it was outside bounds
-	if mouse_position.x != constrained_mouse_x or mouse_position.y != constrained_mouse_y:
-		Input.warp_mouse(Vector2(constrained_mouse_x, constrained_mouse_y))
+	# Mouse warping disabled to prevent mouse getting stuck
+	# if mouse_position.x != constrained_mouse_x or mouse_position.y != constrained_mouse_y:
+	#	Input.warp_mouse(Vector2(constrained_mouse_x, constrained_mouse_y))
 	var constrained_mouse_pos = Vector2(constrained_mouse_x, constrained_mouse_y)
 	
 	#Slow mouse if withdraw active
