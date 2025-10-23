@@ -1,7 +1,6 @@
-[gd_scene load_steps=37 format=3 uid="uid://baoylrpwy0ubr"]
+[gd_scene load_steps=41 format=3 uid="uid://baoylrpwy0ubr"]
 
 [ext_resource type="Script" uid="uid://xoxc84oef28s" path="res://Scripts/Game.gd" id="1"]
-[ext_resource type="Script" uid="uid://cmbij20hsh2wy" path="res://Scripts/fullscreen.gd" id="1_8saeu"]
 [ext_resource type="PackedScene" uid="uid://ceuk7o1qk5dq4" path="res://Scenes/Player.tscn" id="2"]
 [ext_resource type="Shader" uid="uid://jmdooi2l2vpo" path="res://Scenes/Game.gdshader" id="2_2irst"]
 [ext_resource type="PackedScene" uid="uid://cg3fpib33eea2" path="res://Scenes/Enemy.tscn" id="3"]
@@ -10,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://ColorRect.tscn" id="4"]
 [ext_resource type="Script" uid="uid://brf7wgqsbfiky" path="res://PauseMenu.gd" id="5_b2bpf"]
 [ext_resource type="Script" uid="uid://8lq0gk6m8ecm" path="res://Scripts/PauseHandler.gd" id="6_7lihs"]
+[ext_resource type="Texture2D" uid="uid://cgsplbyt3cfed" path="res://Art/rectangle-05.png" id="8_jn8rg"]
 [ext_resource type="Texture2D" uid="uid://c24w4jtjl4q2e" path="res://Art/hpbar_5.png" id="10_dahhg"]
 [ext_resource type="Texture2D" uid="uid://csgqqfys4u6by" path="res://Art/aberationbar_0.png" id="11_3so38"]
 [ext_resource type="Texture2D" uid="uid://dct252t30xy38" path="res://Art/hpbar_0.png" id="12_i0vto"]
@@ -30,13 +30,21 @@
 [ext_resource type="Texture2D" uid="uid://b5w5karbiufte" path="res://Art/baldi_head0.png" id="27_i4lct"]
 [ext_resource type="Texture2D" uid="uid://glh2lqwg4qs4" path="res://Art/baldi_head1.png" id="28_iyesh"]
 [ext_resource type="Texture2D" uid="uid://by4vw7byirijw" path="res://Art/baldi_head2.png" id="29_i1pr2"]
-[ext_resource type="PackedScene" path="res://Scenes/laser_cooldown.tscn" id="30_khs3t"]
-[ext_resource type="PackedScene" path="res://Scenes/time_freeze_cooldown.tscn" id="31_0iyqm"]
-[ext_resource type="PackedScene" path="res://Scenes/double_shot_cooldown.tscn" id="32_jn8rg"]
-[ext_resource type="PackedScene" path="res://Scenes/bomb_no_cooldown_cooldown.tscn" id="33_umnjm"]
+[ext_resource type="PackedScene" uid="uid://b1dyg0q7iqvp5" path="res://Scenes/laser_cooldown.tscn" id="30_khs3t"]
+[ext_resource type="PackedScene" uid="uid://l4dtghkow8q6" path="res://Scenes/time_freeze_cooldown.tscn" id="31_0iyqm"]
+[ext_resource type="PackedScene" uid="uid://b6mu5nmol76fu" path="res://Scenes/double_shot_cooldown.tscn" id="32_jn8rg"]
+[ext_resource type="PackedScene" uid="uid://3mk0cdg8ohm7" path="res://Scenes/bomb_no_cooldown_cooldown.tscn" id="33_umnjm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kldst"]
 size = Vector2(20, 898.75)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0iyqm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_umnjm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jn8rg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4eqlp"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bf53h"]
 shader = ExtResource("2_2irst")
@@ -64,7 +72,6 @@ shader_parameter/vignette_opacity = 0.2590000123025
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1")
-
 
 [node name="ColorRect" parent="." instance=ExtResource("4")]
 offset_left = -477.0
@@ -132,7 +139,6 @@ shape = SubResource("RectangleShape2D_kldst")
 [node name="PauseLayer" type="CanvasLayer" parent="."]
 
 [node name="PauseMenu" type="Control" parent="PauseLayer"]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 259.0
@@ -141,29 +147,62 @@ offset_right = 259.0
 offset_bottom = 411.0
 script = ExtResource("5_b2bpf")
 
+[node name="TextureRect" type="TextureRect" parent="PauseLayer/PauseMenu"]
+layout_mode = 0
+offset_left = -47.0
+offset_top = -165.0
+offset_right = 2953.0
+offset_bottom = 3835.0
+scale = Vector2(0.11999833, 0.11999833)
+texture = ExtResource("8_jn8rg")
+
 [node name="ColorRect" type="ColorRect" parent="PauseLayer/PauseMenu"]
+visible = false
 layout_mode = 0
 offset_right = 200.0
 offset_bottom = 100.0
 color = Color(0, 0, 0, 0.5)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PauseLayer/PauseMenu"]
+[node name="PAUSED" type="Label" parent="PauseLayer/PauseMenu"]
 layout_mode = 0
-offset_right = 200.0
-offset_bottom = 100.0
-
-[node name="PAUSED" type="Label" parent="PauseLayer/PauseMenu/VBoxContainer"]
-layout_mode = 2
+offset_top = -2.0
+offset_right = 263.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(0.42745098, 0.7882353, 1, 1)
+theme_override_font_sizes/font_size = 20
 text = "PAUSED"
 horizontal_alignment = 1
 
-[node name="Resume" type="Button" parent="PauseLayer/PauseMenu/VBoxContainer"]
-layout_mode = 2
+[node name="Resume" type="Button" parent="PauseLayer/PauseMenu"]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 35.0
+offset_right = 214.0
+offset_bottom = 58.0
+theme_override_colors/font_pressed_color = Color(0, 0.43137255, 0.6156863, 1)
+theme_override_colors/font_hover_color = Color(0.42745098, 0.7882353, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0iyqm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_umnjm")
 text = "Resume Game"
 
-[node name="Main Menu" type="Button" parent="PauseLayer/PauseMenu/VBoxContainer"]
-layout_mode = 2
+[node name="Main Menu" type="Button" parent="PauseLayer/PauseMenu"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 62.0
+offset_right = 236.0
+offset_bottom = 93.0
+theme_override_colors/font_pressed_color = Color(1.2513996e-06, 0.43309513, 0.61574316, 1)
+theme_override_colors/font_hover_color = Color(0.42745098, 0.7882353, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_jn8rg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4eqlp")
 text = "Return to Main Menu"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseLayer/PauseMenu"]
+visible = false
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 0
+offset_right = 263.0
+offset_bottom = 200.0
 
 [node name="PauseHandler" type="Node" parent="."]
 script = ExtResource("6_7lihs")

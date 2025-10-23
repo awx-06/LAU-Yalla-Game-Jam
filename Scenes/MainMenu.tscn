@@ -1,8 +1,14 @@
-[gd_scene load_steps=8 format=3 uid="uid://b10xtepfqt16j"]
+[gd_scene load_steps=18 format=3 uid="uid://b10xtepfqt16j"]
 
-[ext_resource type="Script" uid="uid://cmbij20hsh2wy" path="res://Scripts/fullscreen.gd" id="1_8saeu"]
 [ext_resource type="Script" uid="uid://duqt0djviad4q" path="res://Scripts/MainMenu.gd" id="1_tt5f1"]
 [ext_resource type="Texture2D" uid="uid://msvli1w74ms3" path="res://Art/baldy's bad trip ui-01.png" id="2_853f1"]
+[ext_resource type="Script" uid="uid://camoi8mtbgk6k" path="res://Scripts/BackgroundScroll.gd" id="2_ghw46"]
+[ext_resource type="Texture2D" uid="uid://chb6p43cckxx1" path="res://Art/swirly seamless space backround.png" id="3_df05h"]
+[ext_resource type="Theme" uid="uid://df25g2y1j6xg4" path="res://Art/button_theme.tres" id="5_8um5k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_df05h"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8um5k"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ghw46"]
 atlas = ExtResource("2_853f1")
@@ -20,8 +26,34 @@ region = Rect2(1328, 3032, 344, 136)
 atlas = ExtResource("2_853f1")
 region = Rect2(424, 1608, 2152, 784)
 
-[node name="MainMenu" type="Node2D"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_df05h"]
+bg_color = Color(0.045144796, 0.21118566, 0.485228, 0.43137255)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.19483402, 0.39601946, 0.5323161, 1)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_df05h"]
+load_path = "res://.godot/imported/rectangle 2-06.png-8d3ab105c6c279d06764cdc2e5f0ebba.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8um5k"]
+texture = SubResource("CompressedTexture2D_df05h")
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_8um5k"]
+color = Color(0.040292345, 0.1869945, 0.38867113, 1)
+grow_end = -6.0
+thickness = 5
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_df05h"]
+color = Color(0.07450981, 0.2784314, 0.54901963, 1)
+thickness = 5
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_xim88"]
+color = Color(0.32941177, 0.58431375, 0.7529412, 1)
+thickness = 5
+
+[node name="MainMenu" type="Node2D"]
 
 [node name="ColorRect" type="ColorRect" parent="."]
 offset_left = -1163.0
@@ -44,6 +76,19 @@ offset_right = 774.0
 offset_bottom = 983.0
 color = Color(0.1764706, 0.1764706, 0.1764706, 1)
 
+[node name="Background" type="Node2D" parent="UI"]
+script = ExtResource("2_ghw46")
+
+[node name="Sprite1" type="Sprite2D" parent="UI/Background"]
+position = Vector2(340.00003, 34)
+scale = Vector2(1.1611111, 1.0381944)
+texture = ExtResource("3_df05h")
+
+[node name="Sprite2" type="Sprite2D" parent="UI/Background"]
+position = Vector2(340, -2956)
+scale = Vector2(1.1611111, 1.0381944)
+texture = ExtResource("3_df05h")
+
 [node name="VBoxContainer" type="VBoxContainer" parent="UI"]
 layout_mode = 0
 offset_left = 247.0
@@ -55,16 +100,20 @@ theme_override_constants/separation = 100
 
 [node name="Play" type="Button" parent="UI/VBoxContainer"]
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_df05h")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8um5k")
 icon = SubResource("AtlasTexture_ghw46")
 icon_alignment = 1
 
 [node name="Settings" type="Button" parent="UI/VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("5_8um5k")
 icon = SubResource("AtlasTexture_df05h")
 icon_alignment = 1
 
 [node name="Quit" type="Button" parent="UI/VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("5_8um5k")
 icon = SubResource("AtlasTexture_8um5k")
 icon_alignment = 1
 
@@ -99,6 +148,9 @@ offset_left = 320.0
 offset_top = 4.0
 offset_right = 365.0
 offset_bottom = 35.0
+theme = ExtResource("5_8um5k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_df05h")
+theme_override_styles/hover = SubResource("StyleBoxTexture_8um5k")
 text = "Back"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/SettingsPanel"]
@@ -114,6 +166,9 @@ text = "Audio"
 
 [node name="VolumeSlider" type="HSlider" parent="UI/SettingsPanel/VBoxContainer"]
 layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxLine_8um5k")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_df05h")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_xim88")
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="UI"]
 layout_mode = 0

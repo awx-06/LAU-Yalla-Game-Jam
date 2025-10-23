@@ -1,0 +1,28 @@
+[gd_resource type="Theme" load_steps=6 format=3 uid="uid://df25g2y1j6xg4"]
+
+[ext_resource type="Texture2D" uid="uid://cwd0572e6ukai" path="res://Art/rectangle 2-06.png" id="1_gta0u"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_df05h"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xim88"]
+texture = ExtResource("1_gta0u")
+expand_margin_top = 25.0
+expand_margin_bottom = 25.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8um5k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_koqhg"]
+bg_color = Color(0.045144796, 0.21118566, 0.485228, 0.43137255)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.19483402, 0.39601946, 0.5323161, 1)
+expand_margin_top = 20.0
+expand_margin_bottom = 20.0
+
+[resource]
+Button/styles/focus = SubResource("StyleBoxEmpty_df05h")
+Button/styles/hover = SubResource("StyleBoxTexture_xim88")
+Button/styles/normal = SubResource("StyleBoxEmpty_8um5k")
+Button/styles/pressed = SubResource("StyleBoxFlat_koqhg")
