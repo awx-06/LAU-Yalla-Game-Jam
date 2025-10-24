@@ -1,5 +1,8 @@
 extends Node2D
 
+
+@onready var mainMenuScene = preload("res://Scenes/MainMenu.tscn")
+
 var motion = Vector2()
 var bullet_scene = load("res://Scenes/Bullet.tscn")
 var bomb_scene = load("res://Scenes/Bomb.tscn")
@@ -467,10 +470,8 @@ func game_over():
 	game_over_container.z_index = 100
 	game_over_container.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	get_tree().current_scene.add_child(game_over_container)
-<<<<<<< HEAD
 
 		# --- Label ---
-=======
 	
 	# --- Texture Background ---
 	var texture_rect = TextureRect.new()
@@ -487,7 +488,6 @@ func game_over():
 	get_parent().add_child(texture_rect)
 	
 	# --- Label ---
->>>>>>> origin
 	var label = Label.new()
 	label.text = "GAME OVER"
 	label.add_theme_font_size_override("font_size", 64)
@@ -538,7 +538,7 @@ func game_over():
 	exit_button.pressed.connect(func():
 		game_over_active = false
 		get_tree().paused = false
-		get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
+		get_tree().change_scene_to_packed(mainMenuScene)
 	)
 
 	# --- Pause after a small delay ---
