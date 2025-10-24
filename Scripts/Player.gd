@@ -463,11 +463,31 @@ func game_over():
 	game_over_container.grow_vertical = Control.GROW_DIRECTION_BOTH
 	game_over_container.alignment = BoxContainer.ALIGNMENT_CENTER
 	game_over_container.set_anchors_preset(Control.PRESET_CENTER)
+	game_over_container.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	game_over_container.z_index = 100
 	game_over_container.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	get_tree().current_scene.add_child(game_over_container)
+<<<<<<< HEAD
 
 		# --- Label ---
+=======
+	
+	# --- Texture Background ---
+	var texture_rect = TextureRect.new()
+	texture_rect.texture = load("res://Art/rectangle 2-06.png") # replace with your texture path
+	texture_rect.stretch_mode = TextureRect.STRETCH_SCALE
+	texture_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	texture_rect.custom_minimum_size = Vector2(300, 100)
+	var rect_position = get_viewport().get_visible_rect().size / 2
+	texture_rect.position = Vector2(rect_position.x - 150, rect_position.y)
+	texture_rect.z_index = 50
+	texture_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	#texture_rect.modulate = Color(1, 1, 1, 0.8)  # optional transparency
+	texture_rect.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	get_parent().add_child(texture_rect)
+	
+	# --- Label ---
+>>>>>>> origin
 	var label = Label.new()
 	label.text = "GAME OVER"
 	label.add_theme_font_size_override("font_size", 64)
@@ -480,12 +500,20 @@ func game_over():
 	restart_button.text = "Restart"
 	restart_button.custom_minimum_size = Vector2(150, 40)
 	restart_button.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	restart_button.custom_minimum_size = Vector2(180, 40)
+	restart_button.add_theme_font_size_override("font_size", 24)
+	restart_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	style_button(restart_button)
 	game_over_container.add_child(restart_button)
 
 	var exit_button = Button.new()
 	exit_button.text = "Return to Main Menu"
 	exit_button.custom_minimum_size = Vector2(150, 40)
 	exit_button.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	exit_button.custom_minimum_size = Vector2(180, 40)
+	exit_button.add_theme_font_size_override("font_size", 24)
+	exit_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	style_button(exit_button)
 	game_over_container.add_child(exit_button)
 
 	# --- Signals ---
@@ -524,6 +552,26 @@ func game_over():
 	get_tree().current_scene.add_child(pause_timer)
 	pause_timer.start()
 
+# --- Define a function to style buttons ---
+func style_button(button: Button):
+	var normal = StyleBoxEmpty.new()
+
+	var hover = StyleBoxEmpty.new()
+
+	var pressed = StyleBoxEmpty.new()
+
+	var focus = StyleBoxEmpty.new()
+
+	# Apply to button theme overrides
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", pressed)
+	button.add_theme_stylebox_override("focus", focus)
+
+	# Optional text color overrides
+	button.add_theme_color_override("font_color", Color.WHITE)
+	button.add_theme_color_override("font_hover_color", Color("6dc9ff"))
+	button.add_theme_color_override("font_pressed_color", Color("006e9d"))
 
 func activate_invincibility():
 	"""Activate invincibility for the set duration"""
