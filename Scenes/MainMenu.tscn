@@ -5,8 +5,7 @@
 [ext_resource type="Script" uid="uid://camoi8mtbgk6k" path="res://Scripts/BackgroundScroll.gd" id="2_ghw46"]
 [ext_resource type="Texture2D" uid="uid://chb6p43cckxx1" path="res://Art/swirly seamless space backround.png" id="3_df05h"]
 [ext_resource type="Theme" uid="uid://df25g2y1j6xg4" path="res://Art/button_theme.tres" id="5_8um5k"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_df05h"]
+[ext_resource type="Script" uid="uid://xujv2rosrpuk" path="res://Scripts/PlayButton.gd" id="5_xim88"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8um5k"]
 
@@ -100,10 +99,10 @@ theme_override_constants/separation = 100
 
 [node name="Play" type="Button" parent="UI/VBoxContainer"]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxEmpty_df05h")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_8um5k")
 icon = SubResource("AtlasTexture_ghw46")
 icon_alignment = 1
+script = ExtResource("5_xim88")
 
 [node name="Settings" type="Button" parent="UI/VBoxContainer"]
 layout_mode = 2

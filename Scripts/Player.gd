@@ -42,6 +42,8 @@ var total_powerups_collected = 0
 # Called when the node enters the scene tree for the first time.
 var health_label
 
+var game_over_active = false
+
 func _ready():
 	# Create a health label at the top-left corner
 	health_label = Label.new()
@@ -448,6 +450,8 @@ func take_damage():
 func game_over():
 	print("GAME OVER!")
 
+	game_over_active = true
+	
 	# --- Container setup ---
 	var game_over_container := VBoxContainer.new()
 	game_over_container.anchor_left = 0.5
@@ -463,7 +467,7 @@ func game_over():
 	game_over_container.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	get_tree().current_scene.add_child(game_over_container)
 
-	# --- Label ---
+		# --- Label ---
 	var label = Label.new()
 	label.text = "GAME OVER"
 	label.add_theme_font_size_override("font_size", 64)
@@ -486,11 +490,25 @@ func game_over():
 
 	# --- Signals ---
 	restart_button.pressed.connect(func():
+		game_over_active = false
 		get_tree().paused = false
+
+		# 🔧 Reset aberration & invincibility manually before reload
+		is_invincible = false
+		if "aberration_ready" in active_powerups:
+			active_powerups.erase("aberration_ready")
+
+		# Also reset shader effect if it’s active
+		var game_scene = get_tree().current_scene
+		if game_scene.has_method("reset_aberration"):
+			game_scene.reset_aberration()
+
+		# Reload cleanly
 		get_tree().reload_current_scene()
 	)
 
 	exit_button.pressed.connect(func():
+		game_over_active = false
 		get_tree().paused = false
 		get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
 	)
@@ -527,3 +545,8 @@ func trigger_aberration_effect():
 	
 	# Remove the aberration ready powerup
 	active_powerups.erase("aberration_ready")
+	
+func _unhandled_input(event):
+	# Disable all keyboard inputs during Game Over
+	if game_over_active and event is InputEventKey:
+		return

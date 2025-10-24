@@ -3,9 +3,6 @@ extends Area2D
 @export var powerup_type: String = "bomb_no_cooldown"
 @export var duration: float = 5.0
 
-
-
-# Called when the node enters the scene tree for the first time.
 func _ready():
 	# Connect the area_entered signal to handle collisions
 	if not area_entered.is_connected(_on_area_entered):
@@ -20,11 +17,12 @@ func _process(delta: float) -> void:
 
 func _on_area_entered(area):
 	print("Powerup hit area: ", area.name, " Parent: ", area.get_parent().name, " Groups: ", area.get_parent().get_groups())
-	# Check if player picked up the powerup
-	if area.get_parent().is_in_group("PLAYER"):
+	var player = area.get_parent()
+	if player.is_in_group("PLAYER"):
+		# Block pickup while aberration/invincibility is active
+		if player.is_invincible:
+			print("Player invincible (aberration) – ignoring powerup pickup.")
+			return
 		print("Powerup collected: ", powerup_type)
-		# Give powerup to player
-		area.get_parent().give_powerup(powerup_type, duration)
-		
-		# Remove the powerup
+		player.give_powerup(powerup_type, duration)
 		queue_free()
