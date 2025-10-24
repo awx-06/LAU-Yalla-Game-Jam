@@ -139,6 +139,7 @@ shape = SubResource("RectangleShape2D_kldst")
 [node name="PauseLayer" type="CanvasLayer" parent="."]
 
 [node name="PauseMenu" type="Control" parent="PauseLayer"]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 259.0
