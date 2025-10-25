@@ -10,6 +10,7 @@ func _ready():
 	$"VBoxContainer/Settings".pressed.connect(_on_settings_pressed)
 	$"VBoxContainer/Quit".pressed.connect(_on_quit_pressed)
 
+	Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
 	# settings buttons
 	$"SettingsPanel/Back".pressed.connect(_on_back_pressed)
 	volume_slider.value_changed.connect(_on_volume_changed)

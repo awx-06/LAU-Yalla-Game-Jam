@@ -42,7 +42,7 @@ var FIXED_HEIGHT = 960
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED_HIDDEN)
 	
 	# Start background music
 	AudioManager.play_background_music()
@@ -247,23 +247,29 @@ func reset_withdraw():
 
 # Fullscreen with black edges
 func toggle_fullscreen():
-	"""Toggle fullscreen with black edge panels"""
 	is_fullscreen = !is_fullscreen
 	print("Game: Toggling fullscreen to: ", is_fullscreen)
 	
 	if is_fullscreen:
 		print("Game: Setting fullscreen...")
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-		# Add black edge panels after a short delay
 		await get_tree().process_frame
 		create_black_edge_panels()
-		print("Game: Fullscreen with black edges set!")
+		
+		# 🖱️ Confine mouse inside the game screen (invisible)
+		Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED_HIDDEN)
+		
+		print("Game: Fullscreen with black edges set and mouse confined!")
 	else:
 		print("Game: Setting windowed...")
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-		# Remove black edge panels
 		remove_black_edge_panels()
-		print("Game: Windowed set!")
+		
+		# 🖱️ Restore normal mouse for menus or windowed mode
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		
+		print("Game: Windowed set and mouse visible.")
+
 
 func create_black_edge_panels():
 	"""Create black panels on the left and right sides in fullscreen"""

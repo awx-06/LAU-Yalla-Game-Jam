@@ -13,6 +13,11 @@ func _ready():
 	pause_menu.main_menu_pressed.connect(_on_main_menu)
 
 func _unhandled_input(event):
+	# Block pause key if player is in Game Over
+	var player = get_tree().current_scene.get_node_or_null("Player")
+	if player and player.game_over_active:
+		return
+	
 	if event.is_action_pressed("pause"):
 		toggle_pause()
 
